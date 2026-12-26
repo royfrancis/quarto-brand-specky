@@ -1,0 +1,32 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: quarto-brand-specky
+  site-url: "https://royfrancis.github.io/quarto-brand-specky/"
+  description: "A brand extension for Quarto projects"
+  navbar:
+    right:
+      - href: index.qmd
+        text: Home
+        aria-label: Home
+      - href: branding.qmd
+        text: Branding
+        aria-label: Branding
+      - href: report/index.qmd
+        text: Report
+        aria-label: Report
+      - href: slides/index.qmd
+        text: Presentation
+        aria-label: Presentation
+      - href: changelog.md
+        text: Versions
+        aria-label: Versions
+      - icon: github
+        aria-label: GitHub
+        href: https://github.com/royfrancis/quarto-brand-specky
+  page-footer:
+    border: false
+    left: "{{< current_year >}} Roy Francis • [GPL-3.0 License](https://www.gnu.org/licenses/gpl-3.0.html)"
+    right: "Published with [Quarto](https://quarto.org/) {{< version >}}"

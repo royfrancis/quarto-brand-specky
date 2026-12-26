@@ -1,0 +1,434 @@
+---
+title: Brand guidelines
+subtitle: "Colors, type and dots of the Specky theme"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    smooth-scroll: true
+    grid:
+      body-width: 900px
+    include-in-header:
+      text: |
+        <style>
+        .sb-lede { margin-block: 0.5rem 1.5rem; font-size: clamp(1.8rem, 5vw, 2.75rem); font-weight: 600; line-height: 1.2; }
+        .sb-lede p { margin: 0; }
+        .sb-name { display: block; font-weight: 600; }
+        .sb-hex { font-family: var(--bs-font-monospace); font-size: 0.75rem; }
+
+        /* Halftone drawing, colored by the element that holds it */
+        .sb-mist { --banner: var(--brand-mist); --text: var(--brand-ink); --dots: var(--brand-lime-light); }
+        .sb-canopy { --banner: var(--brand-canopy); --text: var(--brand-mist); --dots: color-mix(in srgb, var(--brand-lime) 55%, transparent); }
+
+        /* Principles, each led by a larger dot */
+        .sb-principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-block: 2rem; }
+        .sb-principles > div::before { display: block; width: var(--dot); height: var(--dot); margin: calc(1.8rem - var(--dot)) 0 0.6rem; content: ""; background: var(--brand-lime); border-radius: 50%; }
+        .sb-principles > :nth-child(1) { --dot: 0.6rem; }
+        .sb-principles > :nth-child(2) { --dot: 1.2rem; }
+        .sb-principles > :nth-child(3) { --dot: 1.8rem; }
+        .sb-principles p { margin: 0.25rem 0 0; font-size: 0.9rem; line-height: 1.5; }
+
+        /* Greens as swelling dots */
+        .sb-swell { display: grid; grid-template-columns: 5.5fr 7fr 8.5fr 10.5fr 7fr; gap: 1rem; margin-block: 1.5rem 2rem; }
+        .sb-swell > div { display: grid; grid-template-rows: 10.5rem auto auto 1fr; }
+        .sb-swell i { display: flex; align-items: center; justify-content: center; align-self: end; width: min(100%, var(--size)); aspect-ratio: 1; margin-bottom: 0.75rem; color: var(--ink); font-size: 1.15rem; font-style: normal; font-weight: 600; background: var(--swatch); border: 1px solid var(--bs-border-color); border-radius: 50%; }
+        .sb-swell p { margin: 0.35rem 0 0; font-size: 0.8rem; line-height: 1.45; }
+
+        /* Proportion */
+        .sb-matrix { display: grid; grid-template-columns: repeat(20, 1fr); gap: 0.6rem; margin-block: 1.5rem; }
+        .sb-matrix i { aspect-ratio: 1; background: var(--swatch); border: 1px solid var(--bs-border-color); border-radius: 50%; }
+
+        /* Text and surfaces */
+        .sb-strip { display: flex; margin-block: 1rem 1.5rem; overflow: hidden; border: 1px solid var(--bs-border-color); border-radius: 6px; }
+        .sb-strip > div { flex: 1; min-width: 0; min-height: 8.5rem; padding: 0.8rem; color: var(--ink); background: var(--swatch); }
+        .sb-strip p { margin: 0.4rem 0 0; font-size: 0.8rem; line-height: 1.4; }
+
+        /* Supporting pairs as overlapping dots */
+        .sb-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 1.5rem; margin-block: 1.5rem; }
+        .sb-duo { display: flex; margin-bottom: 0.6rem; }
+        .sb-duo i { width: 4rem; aspect-ratio: 1; background: var(--swatch); border-radius: 50%; }
+        .sb-duo i + i { margin-left: -1.1rem; }
+        .sb-pairs p { margin: 0.35rem 0 0; font-size: 0.8rem; line-height: 1.45; }
+
+        /* Role table */
+        .sb-chip { display: inline-block; width: 1rem; height: 1rem; margin-right: 0.45rem; vertical-align: -0.15rem; background: var(--swatch); border: 1px solid var(--bs-border-color); border-radius: 50%; }
+        .sb-ratio { margin-left: 0.35rem; font-size: 0.8em; opacity: 0.75; }
+
+        /* Sample pages with fixed colors, so that both modes show side by side */
+        .sb-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-block: 1.5rem; }
+        .sb-page { overflow: hidden; color: var(--fg); background: var(--bg); border: 1px solid var(--bs-border-color); border-radius: 6px; }
+        .sb-light { --bg: var(--brand-white); --fg: var(--brand-ink); --head: var(--brand-ink); --link: var(--brand-lime-dark); --code: var(--brand-steel); --code-bg: var(--brand-smoke); --block: var(--brand-smoke); }
+        .sb-dark { --bg: var(--brand-moss); --fg: var(--brand-lichen); --head: var(--brand-mist-light); --link: var(--brand-lime-light); --code: var(--brand-steel-light); --code-bg: var(--brand-fern); --block: var(--brand-pine); }
+        .sb-banner { position: relative; display: flex; align-items: center; min-height: 6.5rem; padding: 1rem 1.25rem; overflow: hidden; color: var(--text); font-size: 1.25rem; font-weight: 600; background: var(--banner); }
+        .sb-banner svg { position: absolute; inset: 0 0 0 auto; width: 55%; height: 100%; color: var(--dots); }
+        .sb-body { padding: 1.25rem; }
+        .sb-body p { margin-bottom: 0.9rem; }
+        .sb-body .sb-name { margin-bottom: 0.4rem; color: var(--head); font-size: 1.266rem; }
+        .sb-body u { color: var(--link); }
+        .sb-body code, .sb-body code:not(.sourceCode) { color: var(--code); background: var(--code-bg); border-radius: 6px; }
+        .sb-body .sb-block { padding: 0.6rem 0.8rem; color: var(--code); font-family: var(--bs-font-monospace); font-size: 0.85rem; background: var(--block); border-radius: 6px; }
+        .sb-body dl { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 1rem; margin: 1.25rem 0 0; font-size: 0.8rem; }
+        .sb-body dt { font-weight: 600; }
+        .sb-body dd { margin: 0; }
+
+        /* Type specimens */
+        .sb-type { display: grid; grid-template-columns: 12rem 1fr; gap: 0 2rem; align-items: center; padding-block: 1.75rem; border-top: 1px solid var(--bs-border-color); font-family: var(--face); }
+        .sb-type .sb-aa { color: var(--brand-lime); font-size: 7.5rem; line-height: 1; }
+        .sb-type .sb-face { margin: 0; font-size: 1.75rem; line-height: 1.3; }
+        .sb-type .sb-role { margin: 0 0 0.75rem; font-family: var(--bs-body-font-family); }
+        .sb-type .sb-glyphs { margin: 0 0 0.75rem; line-height: 1.6; overflow-wrap: anywhere; }
+        .sb-weights { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0; }
+        .sb-scale { margin-block: 1.5rem; }
+        .sb-scale > div { display: grid; grid-template-columns: 10rem 1fr; align-items: baseline; padding-block: 0.4rem; font-weight: 600; line-height: 1.3; border-bottom: 1px solid var(--bs-border-color); }
+        .sb-scale .sb-hex { font-weight: 400; }
+
+        /* Motif construction */
+        .sb-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-block: 1.5rem; }
+        .sb-tiles svg { display: block; width: 100%; color: var(--brand-lime); background: var(--banner); border-radius: 6px; }
+        .sb-tiles p { margin: 0.6rem 0 0; font-size: 0.85rem; line-height: 1.5; }
+        .sb-wide .sb-banner { min-height: 11rem; font-size: 1.5rem; border-radius: 6px; }
+
+        /* Contrast examples */
+        .sb-sample { display: flex; align-items: center; justify-content: center; min-height: 6.5rem; padding: 1rem; color: var(--ink); font-size: 1.25rem; font-weight: 600; text-align: center; background: var(--swatch); border: 1px solid var(--bs-border-color); border-radius: 6px; }
+        .sb-two figcaption { margin-top: 0.5rem; color: var(--bs-body-color); font-size: 0.85rem; }
+        .sb-two figure { margin: 0; }
+
+        @media (max-width: 991.98px) {
+          .sb-principles { grid-template-columns: 1fr; gap: 1rem; }
+          .sb-principles > div::before { margin-top: 0; }
+          .sb-swell { grid-template-columns: 1fr; }
+          .sb-swell > div { grid-template: auto auto 1fr / 6rem 1fr; column-gap: 1rem; align-items: center; }
+          .sb-swell i { grid-row: span 3; align-self: center; justify-self: center; width: calc(var(--size) * 0.55); margin: 0; font-size: 0.9rem; }
+          .sb-matrix { gap: 0.25rem; }
+          .sb-strip { flex-direction: column; }
+          .sb-strip > div { min-height: 0; }
+          .sb-two { grid-template-columns: 1fr; }
+          .sb-contrast { grid-template-columns: 1fr 1fr; gap: 1rem; }
+          .sb-scale > div { grid-template-columns: 1fr; }
+          .sb-sample { padding: 0.75rem; font-size: 1rem; }
+          .sb-type { grid-template-columns: 1fr; }
+          .sb-type .sb-aa { margin-bottom: 0.75rem; font-size: 5.5rem; }
+          .sb-tiles { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* Logo on the banner color of each mode */
+        .sb-logos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-block: 1.5rem; }
+        .sb-logos figure { margin: 0; }
+        .sb-logos figure > div { display: flex; align-items: center; justify-content: center; min-height: 9rem; padding: 1.5rem; background: var(--page); border: 1px solid var(--bs-border-color); border-radius: 6px; }
+        .sb-logos img { width: min(100%, 17rem); }
+        .sb-logos figcaption { margin-top: 0.5rem; color: var(--bs-body-color); font-size: 0.85rem; }
+        @media (max-width: 575.98px) { .sb-logos { grid-template-columns: 1fr; } }
+        </style>
+---
+
+```{=html}
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><symbol id="sb-dots" viewBox="1180 0 820 324" preserveAspectRatio="xMaxYMid slice"><g fill="none" stroke="currentColor" stroke-linecap="round">
+<path stroke-width=".8" d="M1228 47.1h0m56 65.8h0m24 30.2h0"/>
+<path stroke-width="1" d="M1188 .3h0m8.2 11.2h0m28.9-3.7h0m50.4 79.1h0m22.7 34h0m19.6 45.2h0m38.1 40.7h0"/>
+<path stroke-width="1.2" d="M1236.2 18.9h0m9.9 11.1h0m11.8 11.1h0m4.7 36.6h0m31-7.4h0m12.7 8.4h0m12.7 8.4h0m-17.8 15.8h0m13.9 7.7h0m14.1 7h0m-2.7 16.4h0m16.1-10h0m14.6 5.6h0m-34.4 20.1h0m14.5 6.3h0m3.8-16h0m-8.1 32h0m104.5 4.6h0m-89.3 3.4h0m13.5 9.3h0m21.2 37h0m14.2 9.7h0m12.4 10.8h0m31.7 55h0"/>
+<path stroke-width="1.5" d="M1260.4 18h0m23.6 21.1h0m-14.7 11.9h0m39.5 8.1h0m-27.3 1.8h0m51.3 34.1h0m13.9 7.2h0m14.4 6.6h0m10.9 26.9h0m15.6-11.6h0m13.5 8.7h0m-45.7 14.1h0m14.1 6.8h0m15.8-11h0m27.5-.8h0m12.4 9.8h0m-73.4 12.5h0m14.2 7.1h0m17-9.9h0m42.1 5.7h0m10.9-4.9h0m11.1 10.7h0m-72.3 25.2h0m5.2-18h0m13.4 8.5h0m64.4-3.9h0m-68.8 22.4h0m58.3 0h0m37.9 8.5h0m-29.6 23.4h0m40.1-5.7h0m.8-6.3h0m10.7 10.9h0m-2.4 8.1h0m7.9 13h0m5.1-9.8h0m-83.2 20.1h0m28.1 2.4h0m-4.6 21.4h0m27.5 2.2h0m-16.1 10.2h0m11.9 12.3h0m15.1-9.8h0m70.4 .7h0"/>
+<path stroke-width="1.8" d="M1249.4 6.7h0m26.5 .3h0m45.6 61h0m13 8.5h0m27.8 15.3h0m14.6 6.5h0m-2.7 17.6h0m29.9-1.7h0m13.4 9h0m12.5 9.5h0m-31.5 17.9h0m13.5 7.7h0m29.8-15.3h0m-45.8 27h0m14.1 8.4h0m54.8-13.6h0m10.3 12.2h0m-69.1 21.1h0m16.2-10.3h0m13 9.5h0m14.6-11.6h0m18.2 10.3h0m17.1-7.2h0m-83.1 28.8h0m16.8-9.7h0m12.1 10.2h0m28.7-.5h0m14.1-12h0m30.5 8.4h0m-89.9 13.5h0m13 10.5h0m16.6-9.7h0m26.9-.2h0m11.4 11h0m-60.5 19h0m17.3-8.7h0m28.2 .9h0m26.6 .1h0m27.6-9.6h0m8 13.3h0m-51 7.6h0m11.3 11.9h0m15-11.9h0m10.3 11.9h0m13.6-13.3h0m-82.2 21.2h0m27.8 2.4h0m26.5 1.5h0m10.2 12h0m34-15.8h0m12.7 14.9h0m-36.2 13.5h0m23.9 .1h0m13.5-.1h0m-52 11h0m24.8 .9h0m23.2 .4h0m21.7-1.2h0m6.6 1h0"/>
+<path stroke-width="2" d="M1287.6 18.3h0m-15.6 10.7h0m40.2 9.9h0m-16 10.7h0m28.8-.6h0m13.3 8.9h0m27.7 16.6h0m-17.6 10h0m60.6 12.6h0m-18.4 9h0m69.6 28.8h0m-6.6 18.7h0m18.3-7.2h0m11.1 11.6h0m19.1-5.3h0m-7.3 48.6h0m27.5 7.7h0m-9.3 18.6h0m-61.6 32.5h0m86.1 7.7h0m17.8-3.3h0m21.6 43.3h0"/>
+<path stroke-width="2.2" d="M1304.1 9.1h0m17.4-8.5h0m-21.8 28.5h0m29.6 .7h0m26.7 19.3h0m-4.2 17.6h0m28.4 15.1h0m14.5 7.3h0m33.3-.7h0m-5.7 17h0m13.3 9.1h0m19.1-7.2h0m12.7 10.2h0m-19.2 7.1h0m31 4.4h0m14.4 41.3h0m9.8 12.4h0m9.7 13.3h0m37.8-7.4h0m-10.2 16.9h0m8.8 14.2h0m-18.4 2.9h0m8.5 13.7h0m18-2.9h0m-10 16.9h0m18-2.4h0m-3.1 30.9h0m17.9-1.5h0m-54 8.6h0m8.6 12.8h0m34.8-5.6h0m17.7-1.1h0m6.7 14.9h0m6.8 14.7h0"/>
+<path stroke-width="2.5" d="M1316.3 19.7h0m26.1 19.8h0m18.8-8.6h0m8.7 26.5h0m19.3-8.3h0m14.8 7.8h0m-19.7 8.6h0m14.6 7.4h0m14.9 7.1h0m27.6 17.4h0m6.5-16.6h0m13.7 9.3h0m25.5 21.2h0m12.4 11.8h0m-8.8 17.2h0m21.6 24.9h0m10 13.2h0m9.6 13.1h0m44.7 40.5h0m-3.4 30.5h0m18.4-1h0m14 30.5h0m6.6 15.3h0"/>
+<path stroke-width="2.8" d="M1334.3 10.8h0m19.1-8.1h0m13.2 10.4h0m-19.1 8.1h0m33.1 1.4h0m14.2 9.5h0m-20.2 8.1h0m34.9 .6h0m15.4 7.7h0m15.1 7.5h0m-21.1 7.7h0m14.8 8.2h0m20.9-7.5h0m14.5 9.5h0m13.5 10.1h0m-7.9 16.3h0m45.3 18.2h0m-9.3 16.6h0m11.2 13h0m20.1-3.4h0m10 13.5h0m20.5-1.6h0m-40.5 4.7h0m9.9 13.4h0m19.6-2.6h0m9.1 14.7h0m-10.6 16h0m8.4 14.6h0m19.1-1.3h0m11.4-14.8h0m-3.4 30h0m-11.4 15.2h0m18.8 .1h0m-4.3 30.3h0m11.7-14.9h0m7 15.5h0m6.7 15.7h0m6.6 15.7h0m-11.7 13.5h0m15 .2h0"/>
+<path stroke-width="3" d="M1386.9 5.8h0m14.4 9.5h0m14.6 9.4h0m15 8.5h0m15.7 7.5h0m15.4 8.2h0m14.7 9.1h0m14.3 9.8h0m13.6 10.8h0m-8.9 15.9h0m21.7-4.5h0m-9.2 16.3h0m21.3-4h0m33.5 10.7h0m-31.7 18.3h0m21-2.9h0m10.4 13.9h0m19.2 28.8h0m8.7 15h0m-11.3 15.3h0m27.5 15.3h0m7.7 15.5h0m7.6 15.6h0m7 15.8h0m6.9 16h0m6.8 15.9h0m6.6 15.9h0"/>
+<path stroke-width="3.2" d="M1422.8 8.6h0m15.4 9h0m7.8-15.3h0m7.9 23.7h0m15.7 7.6h0m15.2 8.9h0m14.7 9.7h0m37.5 6.9h0m-23.4 3.7h0m13.3 11.6h0m12.9 12h0m12 13h0m-10.7 15.6h0m44.2-2.9h0m-11.6 14.5h0m10.1 14.9h0m9.6 14.7h0m11.9-14.4h0m-3 29.6h0m8.7 15.3h0m8 15.5h0m7.8 16h0m7.3 15.9h0m12.5-13h0m-5.1 29.1h0m19.3 3.9h0m-12.4 12.2h0m19.2 4.2h0m-12.8 12.3h0m6.8 16.2h0m6.4 16.6h0"/>
+<path stroke-width="3.5" d="M1461.4 11h0m16.4 8h0m24.7-5.9h0m-9.1 14.4h0m15.3 9.7h0m9.5-14.8h0m15.1 10.6h0m-10.2 14.7h0m27.1 23.5h0m12.2 13h0m11.7 13.7h0m11.6-14.7h0m11.2 14.4h0m10.6 14.9h0m-12 14.1h0m22 1.1h0m-3.1 29.4h0m12.4-13.8h0m-3.8 29.6h0m21 2.7h0m-12.8 13.1h0m20.6 3.3h0m-12.6 12.9h0m14.6 32.7h0m12.8-12.2h0m7 16.7h0m6.7 17h0m6.6 16.9h0m-12.8 11.2h0m19.4 5.8h0m-12.8 11.1h0m19.3 6.1h0m13.1-10h0m-26.2 20.4h0"/>
+<path stroke-width="3.8" d="M1486.3 4.9h0m26-4.9h0m15.9 8.4h0m15.4 10.2h0m14.7 11.4h0m-10.8 14.3h0m13.4 12.4h0m11.3-14.6h0m13.2 13.2h0m-11.6 14.3h0m23.9-.3h0m11.5 14.5h0m30.2 46.4h0m-3.8 29h0m13-12.7h0m8.1 16.6h0m8.1 16.8h0m-5.4 28.8h0m20.2 5.1h0m6.9 17.1h0m20.1 7h0m-13.2 10.3h0m6.6 17.3h0m19.8 7.6h0m-13.2 9.5h0m19.7 8.2h0m-6.9 26.8h0"/>
+<path stroke-width="4" d="M1554.7 4.8h0m15.2 11.4h0m11.9-13.7h0m2.4 26h0m25.8-.2h0m-12.4 13.3h0m12.4 14h0m11.8 14.5h0m24.2 3h0m-26 25.6h0m12.8-13.1h0m23.7 3.4h0m-26.5 25.3h0m13.1-12.9h0m9.6 16.2h0m13.4-12h0m-4.5 28.6h0m13.5-11.8h0m-5 28.7h0m21.6 5.9h0m-13.7 11.2h0m21.3 6.3h0m-26.9 22.2h0m13.3-11.2h0m7.2 17.2h0m20.7 7.4h0m-13.6 10.1h0m20.3 7.8h0m-6.9 27.5h0m13.5-9.5h0m6.5 17.9h0m6.5 18.1h0m20.3 10h0m-27.4 16.5h0m13.7-8.5h0m6.4 18h0"/>
+<path stroke-width="4.5" d="M1596.4 14.9h0m12.7-12.8h0m14.1 13.4h0m13.4-12.4h0m13.4 14.5h0m-13.8 12.2h0m25.9 3.3h0m-39.3 9.4h0m12.1 15h0m13.5-12.4h0m25.4 4.2h0m-14.2 11.5h0m10.5 16.5h0m14-11.3h0m-4.1 28h0m13.9-11h0m-4.9 28.3h0m13.9-10.7h0m8.6 17.6h0m-27.9 21.4h0m13.8-10.8h0m22.1 7.6h0m-14.1 10h0m21.6 8.3h0m-13.9 9.7h0m21 8.8h0m-27.7 19.1h0m13.9-10.1h0m20.8 9.4h0m-14 8.9h0m6.8 18.3h0m14-8.6h0m14.2-7.9h0m-21.5 34.8h0m13.8-8.2h0m-7.4 26.5h0m13.9-7.9h0m14.2-7.3h0m-21.5 33.8h0m13.8-7.9h0m20.7 11.9h0m-14.1 6.7h0m20.9 12.3h0m-28.2 13.2h0m14-6.8h0m6.9 18.4h0"/>
+<path stroke-width="5" d="M1664.1 5.8h0m27.1 4.9h0m-14.7 11h0m11.5 16.2h0m14.7-10.3h0m-4.2 27.4h0m14.8-10.1h0m-5 27.8h0m14.7-9.9h0m-5.5 27.6h0m14.6-9.3h0m8.3 18.5h0m-14.6 9.2h0m22.4 9.6h0m14.8-8.2h0m-29.2 16.9h0m21.9 10.2h0m-14.5 8.6h0m21.6 10.5h0m14.5-7.3h0m-28.8 15.4h0m21.1 11.1h0m14.4-7.1h0m-28.8 15h0m21 11.4h0m6.5 19.2h0m14.5-6.4h0m-28.7 13.6h0m20.7 12.2h0m14.4-6.2h0m-22 31.8h0m14.2-6.4h0m14.4-5.8h0m14.6-5.1h0m-22.3 30.2h0m14.6-5.4h0m-7.8 24.4h0m14.7-5.2h0m14.7-4.6h0m-36.8 34.5h0m14.5-5.6h0m14.7-4.9h0m15.2-4.4h0m-7.3 23h0m15.3-3.8h0"/>
+<path stroke-width="5.5" d="M1706.3 1.2h0m11.5 16.3h0m15.4-9.4h0m15.8-8.1h0m10.3 17.7h0m-30.9 17.5h0m15.3-8.9h0m-5.6 27.2h0m15.3-8.7h0m24.1 11.4h0m-30.5 16h0m15.2-8.3h0m23.4 12h0m-30.3 15.2h0m15.1-7.9h0m22.6 12.5h0m-14.9 6.9h0m22 13.3h0m-29.7 13.6h0m14.7-7h0m21.8 13.4h0m14.9-5.5h0m-29.7 11.6h0m21.3 14.2h0m-14.9 5.8h0m21.5 14.5h0m14.7-4.9h0m-44.1 16.5h0m14.5-6.1h0m21.3 14.7h0m14.8-4.6h0m-29.5 9.8h0m21.2 15h0m-14.7 4.9h0m21.4 15.3h0m14.9-4h0m-8 24.1h0m15.2-3.7h0m-30.1 8h0m22.3 15.7h0m15.5-3.5h0m15.7-3h0m-23.4 26.3h0m15.8-3.4h0m16.1-2.8h0m-23.4 25.6h0m16.1-3h0"/>
+<path stroke-width="6" d="M1775.3 9.8h0m16-7.1h0m-22.4 34.1h0m15.7-7.6h0m16-6.9h0m-7.5 26.7h0m15.7-6.3h0m-7.8 26.4h0m15.5-6h0m-8.2 26.4h0m15.4-5.8h0m22 16.1h0m15.4-3.9h0m-45.8 13.9h0m15.1-5.2h0m37 12.8h0m-30.4 8h0m15.2-4.3h0m-23.8 29.9h0m15-4.6h0m15.1-4h0m-8.7 24.8h0m15.1-3.6h0m15.2-3.1h0m-23.9 27.7h0m15.2-3.4h0m15.2-2.9h0m-38.8 30.9h0m15-3.8h0m15.2-3.1h0m15.5-2.5h0m-23.7 26.3h0m15.4-2.8h0m15.8-2.2h0m-23.9 25.6h0m15.8-2.6h0m16.1-2h0m16.5-1.5h0m-24.3 24.1h0m16.6-1.9h0m17.2-1.6h0m-24.7 23.7h0m17.3-1.9h0m17.9-1.5h0m-42.4 25.4h0m17.2-2.2h0m18.1-2h0m18.8-1.6h0m-6.9 20.5h0m20-2.9h0"/>
+<path stroke-width="6.5" d="M1816.5 16.1h0m16.3-5.5h0m16.4-5.1h0m-24.5 31.3h0m15.9-5.2h0m16.1-4.5h0m-24.5 30.6h0m15.8-4.7h0m15.7-4.3h0m-24.5 30h0m15.5-4.4h0m15.5-3.7h0m6.5 21.9h0m6.2 22h0m-9.2 24.6h0m15.3-2.7h0m6.5 21.8h0m22.4 20.2h0m-15.7 1.6h0m7.1 21.6h0m16.1-1.4h0m-8.4 22.8h0m16.6-1.1h0m17-.8h0m-7.9 21.9h0m17.8-.6h0m18.5-.3h0m18.7-.3h0m-44.8 22h0m18.6-.8h0m19.7-.7h0m-27 21.5h0m19.8-1h0m-6.9 20.3h0m20.5-1.7h0m-6.2 19.6h0"/>
+<path stroke-width="7" d="M1882.1 -1.8h0m-16.5 4h0m7.2 21h0m6.7 22.1h0m15.9-2.8h0m-9.5 25h0m15.7-2.4h0m-9.5 24.7h0m15.6-2h0m15.6-1.6h0m-25.1 25.8h0m15.6-1.7h0m15.7-1.2h0m-25 25.1h0m15.6-1.4h0m15.7-.8h0m-24.7 24.4h0m15.7-1.2h0m15.9-.6h0m16.4 0h0m-25.2 22.9h0m16.4-.5h0m16.8 .1h0m17.4 .5h0m-42.6 21.9h0m16.9-.4h0m17.4 .2h0m18.1 .5h0m-26.1 21h0m18.5 .1h0"/>
+<path stroke-width="7.5" d="M1905.1 17.5h0m16-1.8h0m-32.1 4.3h0m38.2 19h0m-16 1.3h0m6.1 22.9h0m15.7-1.1h0m15.9-.4h0m15.8 .1h0m-25.8 23.7h0m16-.3h0m15.9 .5h0m16.2 1h0m-41.8 21.9h0m15.9 .1h0m16.3 .6h0m16.6 1.3h0m-42.1 21.1h0m16.2 .3h0m16.7 .8h0m17.1 1.4h0m-26.1 20.8h0m17.3 1h0"/>
+<path stroke-width="8" d="M1937.3 14.4h0m16-.4h0m16 .1h0m30 2.2h0m-56.2 21.8h0m15.8-.2h0m16 .5h0m16 1.2h0m-10.2 23h0m15.8 1.4h0"/>
+<path stroke-width="8.5" d="M1985.2 15h0"/>
+</g></symbol></svg>
+```
+
+::: {.sb-lede}
+Calm, readable and green.
+:::
+
+Specky is a brand for Quarto documents, websites and presentations. It carries over the look of [specky](https://github.com/royfrancis/specky), the Quarto template for courses, and adds a dark mode.
+
+```{=html}
+<div class="sb-principles">
+<div><span class="sb-name">Calm</span><p>Mostly white pages with soft green tints. One accent color, no heavy borders and gently rounded corners.</p></div>
+<div><span class="sb-name">Readable</span><p>Dark slate text in a friendly, rounded sans, a fixed-width face for code and a restrained type scale.</p></div>
+<div><span class="sb-name">Consistent</span><p>Websites and slides share one palette, one set of fonts and the same rounded corners. Only the sizes differ.</p></div>
+</div>
+```
+
+## Greens
+
+Greens carry the brand. The number in each dot is the contrast ratio of its own text.
+
+```{=html}
+<div class="sb-swell">
+<div><i style="--swatch: var(--brand-mist-light); --ink: var(--brand-ink); --size: 5.5rem">13.9</i><span class="sb-name">mist-light</span><span class="sb-hex">{{< brand color mist-light >}}</span><p>Blockquotes in light mode</p></div>
+<div><i style="--swatch: var(--brand-mist); --ink: var(--brand-ink); --size: 7rem">12.9</i><span class="sb-name">mist</span><span class="sb-hex">{{< brand color mist >}}</span><p>Banner and navbar in light mode, tertiary buttons</p></div>
+<div><i style="--swatch: var(--brand-lime-light); --ink: var(--brand-ink); --size: 8.5rem">9.4</i><span class="sb-name">lime-light</span><span class="sb-hex">{{< brand color lime-light >}}</span><p>Secondary buttons, links in dark mode</p></div>
+<div><i style="--swatch: var(--brand-lime); --ink: var(--brand-ink); --size: 10.5rem">6.4</i><span class="sb-name">lime</span><span class="sb-hex">{{< brand color lime >}}</span><p>Accent, primary buttons</p></div>
+<div><i style="--swatch: var(--brand-lime-dark); --ink: var(--brand-white); --size: 7rem">5.4</i><span class="sb-name">lime-dark</span><span class="sb-hex">{{< brand color lime-dark >}}</span><p>Links and active navbar item in light mode</p></div>
+</div>
+```
+
+## Proportion
+
+Think of a page as a hundred dots. About 70 are white space and dark text, 15 are mist, 10 are lime-light and only 5 are lime. Keep the strong green to small areas such as buttons and badges.
+
+```{=html}
+<div class="sb-matrix" role="img" aria-label="Grid of a hundred dots: 70 white, 15 mist, 10 lime-light and 5 lime"><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-mist)"></i><i style="--swatch: var(--brand-mist)"></i><i style="--swatch: var(--brand-mist)"></i><i style="--swatch: var(--brand-lime-light)"></i><i style="--swatch: var(--brand-lime-light)"></i><i style="--swatch: var(--brand-lime)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-mist)"></i><i style="--swatch: var(--brand-mist)"></i><i style="--swatch: var(--brand-mist)"></i><i style="--swatch: var(--brand-lime-light)"></i><i style="--swatch: var(--brand-lime-light)"></i><i style="--swatch: var(--brand-lime)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-mist)"></i><i style="--swatch: var(--brand-mist)"></i><i style="--swatch: var(--brand-mist)"></i><i style="--swatch: var(--brand-lime-light)"></i><i style="--swatch: var(--brand-lime-light)"></i><i style="--swatch: var(--brand-lime)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-mist)"></i><i style="--swatch: var(--brand-mist)"></i><i style="--swatch: var(--brand-mist)"></i><i style="--swatch: var(--brand-lime-light)"></i><i style="--swatch: var(--brand-lime-light)"></i><i style="--swatch: var(--brand-lime)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-white)"></i><i style="--swatch: var(--brand-mist)"></i><i style="--swatch: var(--brand-mist)"></i><i style="--swatch: var(--brand-mist)"></i><i style="--swatch: var(--brand-lime-light)"></i><i style="--swatch: var(--brand-lime-light)"></i><i style="--swatch: var(--brand-lime)"></i></div>
+```
+
+These shares are a guide, not a measurement.
+
+## Text and surfaces
+
+Text is a dark slate rather than pure black. Light mode is built on white, with smoke behind code.
+
+```{=html}
+<div class="sb-strip">
+<div style="--swatch: var(--brand-ink); --ink: var(--brand-white)"><span class="sb-name">ink</span><span class="sb-hex">{{< brand color ink >}}</span><p>Text and headings</p></div>
+<div style="--swatch: var(--brand-gray); --ink: var(--brand-white)"><span class="sb-name">gray</span><span class="sb-hex">{{< brand color gray >}}</span><p>Footer</p></div>
+<div style="--swatch: var(--brand-smoke); --ink: var(--brand-ink)"><span class="sb-name">smoke</span><span class="sb-hex">{{< brand color smoke >}}</span><p>Code background</p></div>
+<div style="--swatch: var(--brand-white); --ink: var(--brand-ink)"><span class="sb-name">white</span><span class="sb-hex">{{< brand color white >}}</span><p>Page</p></div>
+</div>
+```
+
+Dark mode keeps a trace of green in every surface.
+
+```{=html}
+<div class="sb-strip">
+<div style="--swatch: var(--brand-canopy); --ink: var(--brand-mist)"><span class="sb-name">canopy</span><span class="sb-hex">{{< brand color canopy >}}</span><p>Banner and navbar</p></div>
+<div style="--swatch: var(--brand-fern); --ink: var(--brand-lichen)"><span class="sb-name">fern</span><span class="sb-hex">{{< brand color fern >}}</span><p>Inline code, blockquotes</p></div>
+<div style="--swatch: var(--brand-moss); --ink: var(--brand-lichen)"><span class="sb-name">moss</span><span class="sb-hex">{{< brand color moss >}}</span><p>Page</p></div>
+<div style="--swatch: var(--brand-pine); --ink: var(--brand-lichen)"><span class="sb-name">pine</span><span class="sb-hex">{{< brand color pine >}}</span><p>Code blocks</p></div>
+<div style="--swatch: var(--brand-stone); --ink: var(--brand-pine)"><span class="sb-name">stone</span><span class="sb-hex">{{< brand color stone >}}</span><p>Footer text</p></div>
+<div style="--swatch: var(--brand-lichen); --ink: var(--brand-ink)"><span class="sb-name">lichen</span><span class="sb-hex">{{< brand color lichen >}}</span><p>Text</p></div>
+</div>
+```
+
+## Supporting colors
+
+Each supporting color is a pair. The deeper one works in light mode and the lighter one in dark mode.
+
+```{=html}
+<div class="sb-pairs">
+<div><span class="sb-duo"><i style="--swatch: var(--brand-sage)"></i><i style="--swatch: var(--brand-sage-light)"></i></span><span class="sb-name">sage</span><span class="sb-hex">{{< brand color sage >}}</span><br><span class="sb-hex">{{< brand color sage-light >}}</span><p>Success messages and tips</p></div>
+<div><span class="sb-duo"><i style="--swatch: var(--brand-steel)"></i><i style="--swatch: var(--brand-steel-light)"></i></span><span class="sb-name">steel</span><span class="sb-hex">{{< brand color steel >}}</span><br><span class="sb-hex">{{< brand color steel-light >}}</span><p>Code and information</p></div>
+<div><span class="sb-duo"><i style="--swatch: var(--brand-gold)"></i><i style="--swatch: var(--brand-gold-light)"></i></span><span class="sb-name">gold</span><span class="sb-hex">{{< brand color gold >}}</span><br><span class="sb-hex">{{< brand color gold-light >}}</span><p>Warnings</p></div>
+<div><span class="sb-duo"><i style="--swatch: var(--brand-rust)"></i><i style="--swatch: var(--brand-rust-light)"></i></span><span class="sb-name">rust</span><span class="sb-hex">{{< brand color rust >}}</span><br><span class="sb-hex">{{< brand color rust-light >}}</span><p>Caution callouts</p></div>
+<div><span class="sb-duo"><i style="--swatch: var(--brand-berry)"></i><i style="--swatch: var(--brand-berry-light)"></i></span><span class="sb-name">berry</span><span class="sb-hex">{{< brand color berry >}}</span><br><span class="sb-hex">{{< brand color berry-light >}}</span><p>Errors and important callouts</p></div>
+</div>
+```
+
+## Color roles
+
+Choose a color by its role and it follows the light or dark mode of the reader. The number is its contrast ratio against the page.
+
+::: {.sb-roles}
+| Role | Light mode | Dark mode |
+|---|---|---|
+| Text | [[]{.sb-chip style="--swatch: var(--brand-ink)"}ink]{.text-nowrap} [15.0]{.sb-ratio} | [[]{.sb-chip style="--swatch: var(--brand-lichen)"}lichen]{.text-nowrap} [12.9]{.sb-ratio} |
+| Headings | [[]{.sb-chip style="--swatch: var(--brand-ink)"}ink]{.text-nowrap} [15.0]{.sb-ratio} | [[]{.sb-chip style="--swatch: var(--brand-mist-light)"}mist-light]{.text-nowrap} [15.4]{.sb-ratio} |
+| Links | [[]{.sb-chip style="--swatch: var(--brand-lime-dark)"}lime-dark]{.text-nowrap} [5.4]{.sb-ratio} | [[]{.sb-chip style="--swatch: var(--brand-lime-light)"}lime-light]{.text-nowrap} [10.4]{.sb-ratio} |
+| Primary | [[]{.sb-chip style="--swatch: var(--brand-lime)"}lime]{.text-nowrap} [2.3]{.sb-ratio} | [[]{.sb-chip style="--swatch: var(--brand-lime)"}lime]{.text-nowrap} [7.1]{.sb-ratio} |
+| Secondary | [[]{.sb-chip style="--swatch: var(--brand-lime-light)"}lime-light]{.text-nowrap} [1.6]{.sb-ratio} | [[]{.sb-chip style="--swatch: var(--brand-lime-light)"}lime-light]{.text-nowrap} [10.4]{.sb-ratio} |
+| Tertiary | [[]{.sb-chip style="--swatch: var(--brand-mist)"}mist]{.text-nowrap} [1.2]{.sb-ratio} | [[]{.sb-chip style="--swatch: var(--brand-mist)"}mist]{.text-nowrap} [14.3]{.sb-ratio} |
+| Success | [[]{.sb-chip style="--swatch: var(--brand-sage)"}sage]{.text-nowrap} [3.0]{.sb-ratio} | [[]{.sb-chip style="--swatch: var(--brand-sage-light)"}sage-light]{.text-nowrap} [8.3]{.sb-ratio} |
+| Info | [[]{.sb-chip style="--swatch: var(--brand-steel)"}steel]{.text-nowrap} [5.8]{.sb-ratio} | [[]{.sb-chip style="--swatch: var(--brand-steel-light)"}steel-light]{.text-nowrap} [7.3]{.sb-ratio} |
+| Warning | [[]{.sb-chip style="--swatch: var(--brand-gold)"}gold]{.text-nowrap} [2.4]{.sb-ratio} | [[]{.sb-chip style="--swatch: var(--brand-gold-light)"}gold-light]{.text-nowrap} [9.3]{.sb-ratio} |
+| Danger | [[]{.sb-chip style="--swatch: var(--brand-berry)"}berry]{.text-nowrap} [5.2]{.sb-ratio} | [[]{.sb-chip style="--swatch: var(--brand-berry-light)"}berry-light]{.text-nowrap} [6.7]{.sb-ratio} |
+| Footer | [[]{.sb-chip style="--swatch: var(--brand-gray)"}gray]{.text-nowrap} [5.5]{.sb-ratio} | [[]{.sb-chip style="--swatch: var(--brand-stone)"}stone]{.text-nowrap} [7.1]{.sb-ratio} |
+:::
+
+## Light and dark
+
+The two modes share one layout and one set of fonts. Only the colors change.
+
+```{=html}
+<div class="sb-two">
+<div class="sb-page sb-light">
+<div class="sb-banner sb-mist">Light mode<svg aria-hidden="true"><use href="#sb-dots"/></svg></div>
+<div class="sb-body">
+<span class="sb-name">Heading</span>
+<p>Body text with <u>a link</u> and <code>inline code</code>.</p>
+<div class="sb-block">quarto render</div>
+<dl><dt>Banner</dt><dd>mist</dd><dt>Page</dt><dd>white</dd><dt>Inline code</dt><dd>smoke</dd><dt>Code block</dt><dd>smoke</dd></dl>
+</div>
+</div>
+<div class="sb-page sb-dark">
+<div class="sb-banner sb-canopy">Dark mode<svg aria-hidden="true"><use href="#sb-dots"/></svg></div>
+<div class="sb-body">
+<span class="sb-name">Heading</span>
+<p>Body text with <u>a link</u> and <code>inline code</code>.</p>
+<div class="sb-block">quarto render</div>
+<dl><dt>Banner</dt><dd>canopy</dd><dt>Page</dt><dd>moss</dd><dt>Inline code</dt><dd>fern</dd><dt>Code block</dt><dd>pine</dd></dl>
+</div>
+</div>
+</div>
+```
+
+## Typography
+
+Two families, both free from Google Fonts.
+
+```{=html}
+<div>
+<div class="sb-type" style="--face: Nunito, sans-serif">
+<div class="sb-aa" style="font-weight: 600" aria-hidden="true">Aa</div>
+<div>
+<p class="sb-face" style="font-weight: 600">Nunito</p>
+<p class="sb-role">Text at weight 400 and headings at weight 600</p>
+<p class="sb-glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p>
+<p class="sb-weights"><span style="font-weight: 400">Regular 400</span><span style="font-weight: 500">Medium 500</span><span style="font-weight: 600">SemiBold 600</span><span style="font-weight: 700">Bold 700</span><span style="font-style: italic">Italic</span></p>
+</div>
+</div>
+<div class="sb-type" style="--face: 'Fira Mono', monospace">
+<div class="sb-aa" aria-hidden="true">Aa</div>
+<div>
+<p class="sb-face">Fira Mono</p>
+<p class="sb-role">Inline code and code blocks</p>
+<p class="sb-glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p>
+<p class="sb-weights"><span style="font-weight: 400">Regular 400</span><span style="font-weight: 500">Medium 500</span><span style="font-weight: 700">Bold 700</span></p>
+</div>
+</div>
+</div>
+```
+
+Web pages start from a root size of 18px. Headings follow a major second scale, where each level is 1.125 times the next. Pixel values are rounded.
+
+```{=html}
+<div class="sb-scale">
+<div><span class="sb-hex">h1, 1.802rem, 32px</span><span style="font-size: 1.802rem">Workshop title</span></div>
+<div><span class="sb-hex">h2, 1.602rem, 29px</span><span style="font-size: 1.602rem">Section heading</span></div>
+<div><span class="sb-hex">h3, 1.424rem, 26px</span><span style="font-size: 1.424rem">Subsection heading</span></div>
+<div><span class="sb-hex">h4, 1.266rem, 23px</span><span style="font-size: 1.266rem">Minor heading</span></div>
+<div><span class="sb-hex">h5, 1.125rem, 20px</span><span style="font-size: 1.125rem">Small heading</span></div>
+<div><span class="sb-hex">h6, 1rem, 18px</span><span style="font-size: 1rem">Smallest heading</span></div>
+</div>
+```
+
+## Logo
+
+The brand carries the NBIS and SciLifeLab logos as one mark.
+
+```{=html}
+<div class="sb-logos">
+<figure><div style="--page: var(--brand-mist)"><img src="_extensions/specky/logos/nbis-scilifelab.svg" alt="NBIS and SciLifeLab logos with dark lettering"></div><figcaption><strong>nbis-scilifelab</strong>, for light surfaces</figcaption></figure>
+<figure><div style="--page: var(--brand-canopy)"><img src="_extensions/specky/logos/nbis-scilifelab-dark.svg" alt="NBIS and SciLifeLab logos with white lettering"></div><figcaption><strong>nbis-scilifelab-dark</strong>, for dark surfaces</figcaption></figure>
+</div>
+```
+
+- On websites it sits in the navbar, or in the sidebar when there is no navbar. It follows the light or dark mode.
+- On slides the two logos sit apart, NBIS at the top left and SciLifeLab at the top right. SciLifeLab switches to white lettering on dark slides.
+- In Typst PDFs it sits at the top left of the page.
+- Keep the logos unaltered: do not recolor, stretch or rotate them.
+
+## Favicon
+
+The N of the NBIS logo with a DNA strand.
+
+![](assets/favicon.png){width=64 fig-alt="Specky favicon, a green N with a DNA strand"}
+
+- It shows in the browser tab of HTML pages and presentations.
+- A website with its own favicon keeps it.
+
+## Halftone dots
+
+The dots are the visual signature. They are largest at the right edge and shrink until they vanish before the title.
+
+```{=html}
+<div class="sb-tiles sb-mist">
+<div><svg viewBox="0 0 140 140" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="4" d="M4 6h0M4 22h0M4 38h0M4 54h0M4 70h0M4 86h0M4 102h0M4 118h0M4 134h0M20 6h0M20 22h0M20 38h0M20 54h0M20 70h0M20 86h0M20 102h0M20 118h0M20 134h0M36 6h0M36 22h0M36 38h0M36 54h0M36 70h0M36 86h0M36 102h0M36 118h0M36 134h0M52 6h0M52 22h0M52 38h0M52 54h0M52 70h0M52 86h0M52 102h0M52 118h0M52 134h0M68 6h0M68 22h0M68 38h0M68 54h0M68 70h0M68 86h0M68 102h0M68 118h0M68 134h0M84 6h0M84 22h0M84 38h0M84 54h0M84 70h0M84 86h0M84 102h0M84 118h0M84 134h0M100 6h0M100 22h0M100 38h0M100 54h0M100 70h0M100 86h0M100 102h0M100 118h0M100 134h0M116 6h0M116 22h0M116 38h0M116 54h0M116 70h0M116 86h0M116 102h0M116 118h0M116 134h0M132 6h0M132 22h0M132 38h0M132 54h0M132 70h0M132 86h0M132 102h0M132 118h0M132 134h0"/></g></svg><p><strong>Rows</strong><br>Even dots in an even grid.</p></div>
+<div><svg viewBox="0 0 140 140" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="4" d="M4 -0.3h0M4 15.7h0M4 31.7h0M4 47.7h0M4 63.7h0M4 79.7h0M4 95.7h0M4 111.7h0M4 127.7h0M4 143.7h0M20 -1.6h0M20 14.4h0M20 30.4h0M20 46.4h0M20 62.4h0M20 78.4h0M20 94.4h0M20 110.4h0M20 126.4h0M20 142.4h0M36 -0.5h0M36 15.5h0M36 31.5h0M36 47.5h0M36 63.5h0M36 79.5h0M36 95.5h0M36 111.5h0M36 127.5h0M36 143.5h0M52 2.8h0M52 18.8h0M52 34.8h0M52 50.8h0M52 66.8h0M52 82.8h0M52 98.8h0M52 114.8h0M52 130.8h0M68 8.4h0M68 24.4h0M68 40.4h0M68 56.4h0M68 72.4h0M68 88.4h0M68 104.4h0M68 120.4h0M68 136.4h0M84 0.4h0M84 16.4h0M84 32.4h0M84 48.4h0M84 64.4h0M84 80.4h0M84 96.4h0M84 112.4h0M84 128.4h0M84 144.4h0M100 10.6h0M100 26.6h0M100 42.6h0M100 58.6h0M100 74.6h0M100 90.6h0M100 106.6h0M100 122.6h0M100 138.6h0M116 7.2h0M116 23.2h0M116 39.2h0M116 55.2h0M116 71.2h0M116 87.2h0M116 103.2h0M116 119.2h0M116 135.2h0M132 6h0M132 22h0M132 38h0M132 54h0M132 70h0M132 86h0M132 102h0M132 118h0M132 134h0"/></g></svg><p><strong>Arch</strong><br>Each row bends like a hill.</p></div>
+<div><svg viewBox="0 0 140 140" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="4" d="M0.3 137.2h0M-0.7 99.3h0M5.3 115.3h0M11.2 131.3h0M-3.2 47.7h0M2.2 63.7h0M7.5 79.7h0M12.8 95.7h0M18.1 111.7h0M23.5 127.7h0M28.8 143.7h0M-0.6 -1.6h0M4 14.4h0M8.7 30.4h0M13.4 46.4h0M18 62.4h0M22.7 78.4h0M27.3 94.4h0M32 110.4h0M36.7 126.4h0M41.3 142.4h0M18.6 -0.5h0M22.6 15.5h0M26.6 31.5h0M30.6 47.5h0M34.6 63.5h0M38.6 79.5h0M42.5 95.5h0M46.5 111.5h0M50.5 127.5h0M54.5 143.5h0M38.2 2.8h0M41.5 18.8h0M44.8 34.8h0M48.2 50.8h0M51.5 66.8h0M54.8 82.8h0M58.2 98.8h0M61.5 114.8h0M64.8 130.8h0M57.9 8.4h0M60.5 24.4h0M63.2 40.4h0M65.9 56.4h0M68.5 72.4h0M71.2 88.4h0M73.9 104.4h0M76.5 120.4h0M79.2 136.4h0M75.4 0.4h0M77.4 16.4h0M79.4 32.4h0M81.4 48.4h0M83.4 64.4h0M85.4 80.4h0M87.4 96.4h0M89.4 112.4h0M91.4 128.4h0M93.4 144.4h0M95.1 10.6h0M96.5 26.6h0M97.8 42.6h0M99.1 58.6h0M100.4 74.6h0M101.8 90.6h0M103.1 106.6h0M104.4 122.6h0M105.8 138.6h0M113.4 7.2h0M114.1 23.2h0M114.7 39.2h0M115.4 55.2h0M116.1 71.2h0M116.7 87.2h0M117.4 103.2h0M118.1 119.2h0M118.7 135.2h0M132 6h0M132 22h0M132 38h0M132 54h0M132 70h0M132 86h0M132 102h0M132 118h0M132 134h0"/></g></svg><p><strong>Fan</strong><br>Columns spread out towards the top.</p></div>
+<div><svg viewBox="0 0 140 140" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="0.6" d="M22.7 78.4h0"/><path stroke-width="0.7" d="M27.3 94.4h0M32 110.4h0M36.7 126.4h0M41.3 142.4h0"/><path stroke-width="1.4" d="M18.6 -0.5h0M22.6 15.5h0M26.6 31.5h0M30.6 47.5h0M34.6 63.5h0M38.6 79.5h0M42.5 95.5h0M46.5 111.5h0M50.5 127.5h0M54.5 143.5h0"/><path stroke-width="2.0" d="M61.5 114.8h0M64.8 130.8h0"/><path stroke-width="2.1" d="M51.5 66.8h0M54.8 82.8h0M58.2 98.8h0"/><path stroke-width="2.2" d="M41.5 18.8h0M44.8 34.8h0M48.2 50.8h0"/><path stroke-width="2.3" d="M38.2 2.8h0"/><path stroke-width="2.6" d="M79.2 136.4h0"/><path stroke-width="2.7" d="M73.9 104.4h0M76.5 120.4h0"/><path stroke-width="2.8" d="M71.2 88.4h0"/><path stroke-width="2.9" d="M65.9 56.4h0M68.5 72.4h0"/><path stroke-width="3.0" d="M63.2 40.4h0"/><path stroke-width="3.1" d="M57.9 8.4h0M60.5 24.4h0"/><path stroke-width="3.2" d="M93.4 144.4h0"/><path stroke-width="3.3" d="M91.4 128.4h0"/><path stroke-width="3.4" d="M89.4 112.4h0"/><path stroke-width="3.5" d="M87.4 96.4h0"/><path stroke-width="3.6" d="M85.4 80.4h0"/><path stroke-width="3.7" d="M83.4 64.4h0"/><path stroke-width="3.8" d="M81.4 48.4h0"/><path stroke-width="3.9" d="M79.4 32.4h0M105.8 138.6h0"/><path stroke-width="4.0" d="M77.4 16.4h0M104.4 122.6h0"/><path stroke-width="4.1" d="M75.4 0.4h0M103.1 106.6h0"/><path stroke-width="4.2" d="M101.8 90.6h0"/><path stroke-width="4.4" d="M100.4 74.6h0"/><path stroke-width="4.5" d="M99.1 58.6h0M118.7 135.2h0"/><path stroke-width="4.6" d="M97.8 42.6h0"/><path stroke-width="4.7" d="M118.1 119.2h0"/><path stroke-width="4.8" d="M96.5 26.6h0M117.4 103.2h0"/><path stroke-width="4.9" d="M95.1 10.6h0"/><path stroke-width="5.0" d="M116.7 87.2h0"/><path stroke-width="5.2" d="M116.1 71.2h0M132 134h0"/><path stroke-width="5.3" d="M115.4 55.2h0"/><path stroke-width="5.4" d="M132 118h0"/><path stroke-width="5.5" d="M114.7 39.2h0M132 102h0"/><path stroke-width="5.6" d="M114.1 23.2h0"/><path stroke-width="5.7" d="M132 86h0"/><path stroke-width="5.8" d="M113.4 7.2h0"/><path stroke-width="5.9" d="M132 70h0"/><path stroke-width="6.1" d="M132 54h0"/><path stroke-width="6.3" d="M132 38h0"/><path stroke-width="6.5" d="M132 22h0"/><path stroke-width="6.7" d="M132 6h0"/></g></svg><p><strong>Swell</strong><br>Dots grow towards the edge.</p></div>
+</div>
+<div class="sb-two sb-wide">
+<div><div class="sb-banner sb-mist">Mist<svg aria-hidden="true"><use href="#sb-dots"/></svg></div></div>
+<div><div class="sb-banner sb-canopy">Canopy<svg aria-hidden="true"><use href="#sb-dots"/></svg></div></div>
+</div>
+```
+
+- Dots are lime-light on mist in light mode, and lime softened against canopy in dark mode.
+- Presentation covers are white, with pale lime-light dots that sweep in from both sides and fade towards the middle and the top. The title sits on the left and an illustration on the right.
+- On small screens, the web banner drops the dots and keeps the color.
+
+![The background of presentation covers](assets/dots.webp){.border .rounded}
+
+## Components
+
+Buttons and badges keep their greens in both modes. One without a color class looks like the primary one.
+
+[Primary]{.btn .btn-primary} [Secondary]{.btn .btn-secondary} [Tertiary]{.btn .btn-tertiary} [Small]{.btn .btn-sm} [Extra small]{.btn .btn-xs}
+
+[Primary]{.badge .badge-primary} [Secondary]{.badge .badge-secondary} [Tertiary]{.badge .badge-tertiary}
+
+> Blockquotes have a lime rule on a soft tint.
+
+Callouts show their type in the header tint only. The border stays neutral, and the icon follows the text color.
+
+::: {.callout-note}
+Notes use lime.
+:::
+
+::: {.callout-tip}
+Tips use sage.
+:::
+
+::: {.callout-important}
+Important callouts use berry.
+:::
+
+::: {.callout-caution}
+Caution uses rust.
+:::
+
+::: {.callout-warning}
+Warnings use gold.
+:::
+
+The [Report](report/index.qmd) and [Presentation](slides/index.qmd) show more components in context.
+
+## Contrast
+
+Aim for at least 4.5:1 for normal text, the WCAG AA level. Ink reads well on every green except lime-dark, which takes white text.
+
+```{=html}
+<div class="sb-two sb-contrast">
+<figure><div class="sb-sample" style="--swatch: var(--brand-lime); --ink: var(--brand-ink)"><div><span class="text-nowrap">ink</span> on <span class="text-nowrap">lime</span></div></div><figcaption><i class="bi bi-check-lg" aria-hidden="true"></i> <strong>Do</strong>, 6.4:1</figcaption></figure>
+<figure><div class="sb-sample" style="--swatch: var(--brand-lime); --ink: var(--brand-smoke)"><div><span class="text-nowrap">smoke</span> on <span class="text-nowrap">lime</span></div></div><figcaption><i class="bi bi-x-lg" aria-hidden="true"></i> <strong>Avoid for small text</strong>, 2.1:1</figcaption></figure>
+<figure><div class="sb-sample" style="--swatch: var(--brand-white); --ink: var(--brand-lime-dark)"><div><span class="text-nowrap">lime-dark</span> on <span class="text-nowrap">white</span></div></div><figcaption><i class="bi bi-check-lg" aria-hidden="true"></i> <strong>Do</strong>, 5.4:1</figcaption></figure>
+<figure><div class="sb-sample" style="--swatch: var(--brand-white); --ink: var(--brand-lime)"><div><span class="text-nowrap">lime</span> on <span class="text-nowrap">white</span></div></div><figcaption><i class="bi bi-x-lg" aria-hidden="true"></i> <strong>Avoid for small text</strong>, 2.3:1</figcaption></figure>
+<figure><div class="sb-sample" style="--swatch: var(--brand-moss); --ink: var(--brand-lime-light)"><div><span class="text-nowrap">lime-light</span> on <span class="text-nowrap">moss</span></div></div><figcaption><i class="bi bi-check-lg" aria-hidden="true"></i> <strong>Do</strong>, 10.4:1</figcaption></figure>
+<figure><div class="sb-sample" style="--swatch: var(--brand-moss); --ink: var(--brand-lime-dark)"><div><span class="text-nowrap">lime-dark</span> on <span class="text-nowrap">moss</span></div></div><figcaption><i class="bi bi-x-lg" aria-hidden="true"></i> <strong>Avoid for small text</strong>, 3.1:1</figcaption></figure>
+</div>
+```
+
+::: {.callout-important}
+## One choice is below AA
+
+Primary buttons and badges set smoke text on lime, at 2.1:1. This is deliberate and keeps the look light. Where reading matters more than style, use ink on lime (6.4:1) or white on lime-dark (5.4:1).
+:::
+
+## Using the colors
+
+Every color on this page is available by name, in CSS as a variable and in Quarto as a shortcode.
+
+```css
+.highlight {
+  border-left: 4px solid var(--brand-lime);
+}
+```
+
+```markdown
+Our lime is {{{< brand color lime >}}}.
+```
+
+For a color that follows the light or dark mode, use the variable of a role: `--bs-primary`, `--bs-secondary`, `--bs-success`, `--bs-info`, `--bs-warning` or `--bs-danger`.

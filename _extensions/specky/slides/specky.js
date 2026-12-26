@@ -1,0 +1,1 @@
+window.specky = () => ({ id: "specky" });

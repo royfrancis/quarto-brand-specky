@@ -1,0 +1,3 @@
+name: specky
+script: specky.js
+stylesheet: slides.css
