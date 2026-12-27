@@ -8,8 +8,8 @@ format: html
 
 - Soft green tints with a lime accent and dark slate text
 - Nunito for text and headings, Fira Mono for code
-- NBIS and SciLifeLab logos on websites, presentations and Typst PDFs
-- Favicon for websites and presentations
+- NBIS and SciLifeLab logos for websites, presentations and Typst PDFs
+- Favicon for websites
 - Light and dark mode
 - Styles for HTML documents, websites and RevealJS presentations
 - Shortcodes for the current year, date and time
@@ -35,7 +35,7 @@ To turn the brand off for a single page, add this to the page:
 brand: false
 ```
 
-The NBIS and SciLifeLab logos are added to websites, presentations and Typst PDFs. To leave them out:
+The NBIS and SciLifeLab logos are added to presentations, Typst PDFs and the sidebar of websites without a navbar. A navbar shows the favicon unless the website sets the wide logo, as described below. To leave the logo out:
 
 - Website: add `logo: false` under the existing `navbar` or `sidebar` in `_quarto.yml`
 - Presentation: add `logo: false` under `revealjs` in the document
@@ -48,7 +48,17 @@ title-slide-attributes:
   data-hero: "false"
 ```
 
-The brand adds its favicon to HTML pages and presentations. To use another one on a website, set `favicon` under `website` in `_quarto.yml`.
+The favicon of the brand is added to websites. Quarto also shows it in the navbar, as the small logo of the brand. To show the wide logo there instead, add this to `_quarto.yml`:
+
+```yaml
+website:
+  navbar:
+    logo:
+      light: nbis-scilifelab
+      dark: nbis-scilifelab-dark
+```
+
+To use another favicon, set `favicon` under `website`.
 
 To update the extension to the latest version, run:
 

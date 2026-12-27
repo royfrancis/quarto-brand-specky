@@ -9,116 +9,7 @@ format:
     grid:
       body-width: 900px
     include-in-header:
-      text: |
-        <style>
-        .sb-lede { margin-block: 0.5rem 1.5rem; font-size: clamp(1.8rem, 5vw, 2.75rem); font-weight: 600; line-height: 1.2; }
-        .sb-lede p { margin: 0; }
-        .sb-name { display: block; font-weight: 600; }
-        .sb-hex { font-family: var(--bs-font-monospace); font-size: 0.75rem; }
-
-        /* Halftone drawing, colored by the element that holds it */
-        .sb-mist { --banner: var(--brand-mist); --text: var(--brand-ink); --dots: var(--brand-lime-light); }
-        .sb-canopy { --banner: var(--brand-canopy); --text: var(--brand-mist); --dots: color-mix(in srgb, var(--brand-lime) 55%, transparent); }
-
-        /* Principles, each led by a larger dot */
-        .sb-principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-block: 2rem; }
-        .sb-principles > div::before { display: block; width: var(--dot); height: var(--dot); margin: calc(1.8rem - var(--dot)) 0 0.6rem; content: ""; background: var(--brand-lime); border-radius: 50%; }
-        .sb-principles > :nth-child(1) { --dot: 0.6rem; }
-        .sb-principles > :nth-child(2) { --dot: 1.2rem; }
-        .sb-principles > :nth-child(3) { --dot: 1.8rem; }
-        .sb-principles p { margin: 0.25rem 0 0; font-size: 0.9rem; line-height: 1.5; }
-
-        /* Greens as swelling dots */
-        .sb-swell { display: grid; grid-template-columns: 5.5fr 7fr 8.5fr 10.5fr 7fr; gap: 1rem; margin-block: 1.5rem 2rem; }
-        .sb-swell > div { display: grid; grid-template-rows: 10.5rem auto auto 1fr; }
-        .sb-swell i { display: flex; align-items: center; justify-content: center; align-self: end; width: min(100%, var(--size)); aspect-ratio: 1; margin-bottom: 0.75rem; color: var(--ink); font-size: 1.15rem; font-style: normal; font-weight: 600; background: var(--swatch); border: 1px solid var(--bs-border-color); border-radius: 50%; }
-        .sb-swell p { margin: 0.35rem 0 0; font-size: 0.8rem; line-height: 1.45; }
-
-        /* Proportion */
-        .sb-matrix { display: grid; grid-template-columns: repeat(20, 1fr); gap: 0.6rem; margin-block: 1.5rem; }
-        .sb-matrix i { aspect-ratio: 1; background: var(--swatch); border: 1px solid var(--bs-border-color); border-radius: 50%; }
-
-        /* Text and surfaces */
-        .sb-strip { display: flex; margin-block: 1rem 1.5rem; overflow: hidden; border: 1px solid var(--bs-border-color); border-radius: 6px; }
-        .sb-strip > div { flex: 1; min-width: 0; min-height: 8.5rem; padding: 0.8rem; color: var(--ink); background: var(--swatch); }
-        .sb-strip p { margin: 0.4rem 0 0; font-size: 0.8rem; line-height: 1.4; }
-
-        /* Supporting pairs as overlapping dots */
-        .sb-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 1.5rem; margin-block: 1.5rem; }
-        .sb-duo { display: flex; margin-bottom: 0.6rem; }
-        .sb-duo i { width: 4rem; aspect-ratio: 1; background: var(--swatch); border-radius: 50%; }
-        .sb-duo i + i { margin-left: -1.1rem; }
-        .sb-pairs p { margin: 0.35rem 0 0; font-size: 0.8rem; line-height: 1.45; }
-
-        /* Role table */
-        .sb-chip { display: inline-block; width: 1rem; height: 1rem; margin-right: 0.45rem; vertical-align: -0.15rem; background: var(--swatch); border: 1px solid var(--bs-border-color); border-radius: 50%; }
-        .sb-ratio { margin-left: 0.35rem; font-size: 0.8em; opacity: 0.75; }
-
-        /* Sample pages with fixed colors, so that both modes show side by side */
-        .sb-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-block: 1.5rem; }
-        .sb-page { overflow: hidden; color: var(--fg); background: var(--bg); border: 1px solid var(--bs-border-color); border-radius: 6px; }
-        .sb-light { --bg: var(--brand-white); --fg: var(--brand-ink); --head: var(--brand-ink); --link: var(--brand-lime-dark); --code: var(--brand-steel); --code-bg: var(--brand-smoke); --block: var(--brand-smoke); }
-        .sb-dark { --bg: var(--brand-moss); --fg: var(--brand-lichen); --head: var(--brand-mist-light); --link: var(--brand-lime-light); --code: var(--brand-steel-light); --code-bg: var(--brand-fern); --block: var(--brand-pine); }
-        .sb-banner { position: relative; display: flex; align-items: center; min-height: 6.5rem; padding: 1rem 1.25rem; overflow: hidden; color: var(--text); font-size: 1.25rem; font-weight: 600; background: var(--banner); }
-        .sb-banner svg { position: absolute; inset: 0 0 0 auto; width: 55%; height: 100%; color: var(--dots); }
-        .sb-body { padding: 1.25rem; }
-        .sb-body p { margin-bottom: 0.9rem; }
-        .sb-body .sb-name { margin-bottom: 0.4rem; color: var(--head); font-size: 1.266rem; }
-        .sb-body u { color: var(--link); }
-        .sb-body code, .sb-body code:not(.sourceCode) { color: var(--code); background: var(--code-bg); border-radius: 6px; }
-        .sb-body .sb-block { padding: 0.6rem 0.8rem; color: var(--code); font-family: var(--bs-font-monospace); font-size: 0.85rem; background: var(--block); border-radius: 6px; }
-        .sb-body dl { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 1rem; margin: 1.25rem 0 0; font-size: 0.8rem; }
-        .sb-body dt { font-weight: 600; }
-        .sb-body dd { margin: 0; }
-
-        /* Type specimens */
-        .sb-type { display: grid; grid-template-columns: 12rem 1fr; gap: 0 2rem; align-items: center; padding-block: 1.75rem; border-top: 1px solid var(--bs-border-color); font-family: var(--face); }
-        .sb-type .sb-aa { color: var(--brand-lime); font-size: 7.5rem; line-height: 1; }
-        .sb-type .sb-face { margin: 0; font-size: 1.75rem; line-height: 1.3; }
-        .sb-type .sb-role { margin: 0 0 0.75rem; font-family: var(--bs-body-font-family); }
-        .sb-type .sb-glyphs { margin: 0 0 0.75rem; line-height: 1.6; overflow-wrap: anywhere; }
-        .sb-weights { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0; }
-        .sb-scale { margin-block: 1.5rem; }
-        .sb-scale > div { display: grid; grid-template-columns: 10rem 1fr; align-items: baseline; padding-block: 0.4rem; font-weight: 600; line-height: 1.3; border-bottom: 1px solid var(--bs-border-color); }
-        .sb-scale .sb-hex { font-weight: 400; }
-
-        /* Motif construction */
-        .sb-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-block: 1.5rem; }
-        .sb-tiles svg { display: block; width: 100%; color: var(--brand-lime); background: var(--banner); border-radius: 6px; }
-        .sb-tiles p { margin: 0.6rem 0 0; font-size: 0.85rem; line-height: 1.5; }
-        .sb-wide .sb-banner { min-height: 11rem; font-size: 1.5rem; border-radius: 6px; }
-
-        /* Contrast examples */
-        .sb-sample { display: flex; align-items: center; justify-content: center; min-height: 6.5rem; padding: 1rem; color: var(--ink); font-size: 1.25rem; font-weight: 600; text-align: center; background: var(--swatch); border: 1px solid var(--bs-border-color); border-radius: 6px; }
-        .sb-two figcaption { margin-top: 0.5rem; color: var(--bs-body-color); font-size: 0.85rem; }
-        .sb-two figure { margin: 0; }
-
-        @media (max-width: 991.98px) {
-          .sb-principles { grid-template-columns: 1fr; gap: 1rem; }
-          .sb-principles > div::before { margin-top: 0; }
-          .sb-swell { grid-template-columns: 1fr; }
-          .sb-swell > div { grid-template: auto auto 1fr / 6rem 1fr; column-gap: 1rem; align-items: center; }
-          .sb-swell i { grid-row: span 3; align-self: center; justify-self: center; width: calc(var(--size) * 0.55); margin: 0; font-size: 0.9rem; }
-          .sb-matrix { gap: 0.25rem; }
-          .sb-strip { flex-direction: column; }
-          .sb-strip > div { min-height: 0; }
-          .sb-two { grid-template-columns: 1fr; }
-          .sb-contrast { grid-template-columns: 1fr 1fr; gap: 1rem; }
-          .sb-scale > div { grid-template-columns: 1fr; }
-          .sb-sample { padding: 0.75rem; font-size: 1rem; }
-          .sb-type { grid-template-columns: 1fr; }
-          .sb-type .sb-aa { margin-bottom: 0.75rem; font-size: 5.5rem; }
-          .sb-tiles { grid-template-columns: 1fr 1fr; }
-        }
-
-        /* Logo on the banner color of each mode */
-        .sb-logos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-block: 1.5rem; }
-        .sb-logos figure { margin: 0; }
-        .sb-logos figure > div { display: flex; align-items: center; justify-content: center; min-height: 9rem; padding: 1.5rem; background: var(--page); border: 1px solid var(--bs-border-color); border-radius: 6px; }
-        .sb-logos img { width: min(100%, 17rem); }
-        .sb-logos figcaption { margin-top: 0.5rem; color: var(--bs-body-color); font-size: 0.85rem; }
-        @media (max-width: 575.98px) { .sb-logos { grid-template-columns: 1fr; } }
-        </style>
+      file: assets/branding.html
 ---
 
 ```{=html}
@@ -320,12 +211,12 @@ The brand carries the NBIS and SciLifeLab logos as one mark.
 
 ```{=html}
 <div class="sb-logos">
-<figure><div style="--page: var(--brand-mist)"><img src="_extensions/specky/logos/nbis-scilifelab.svg" alt="NBIS and SciLifeLab logos with dark lettering"></div><figcaption><strong>nbis-scilifelab</strong>, for light surfaces</figcaption></figure>
-<figure><div style="--page: var(--brand-canopy)"><img src="_extensions/specky/logos/nbis-scilifelab-dark.svg" alt="NBIS and SciLifeLab logos with white lettering"></div><figcaption><strong>nbis-scilifelab-dark</strong>, for dark surfaces</figcaption></figure>
+<figure><div style="--page: var(--brand-mist)"><img src="_extensions/specky/assets/nbis-scilifelab.svg" alt="NBIS and SciLifeLab logos with dark lettering"></div><figcaption><strong>nbis-scilifelab</strong>, for light surfaces</figcaption></figure>
+<figure><div style="--page: var(--brand-canopy)"><img src="_extensions/specky/assets/nbis-scilifelab-dark.svg" alt="NBIS and SciLifeLab logos with white lettering"></div><figcaption><strong>nbis-scilifelab-dark</strong>, for dark surfaces</figcaption></figure>
 </div>
 ```
 
-- On websites it sits in the navbar, or in the sidebar when there is no navbar. It follows the light or dark mode.
+- On websites it sits in the navbar when the website sets it there, or in the sidebar when there is no navbar. It follows the light or dark mode.
 - On slides the two logos sit apart, NBIS at the top left and SciLifeLab at the top right. SciLifeLab switches to white lettering on dark slides.
 - In Typst PDFs it sits at the top left of the page.
 - Keep the logos unaltered: do not recolor, stretch or rotate them.
@@ -334,9 +225,10 @@ The brand carries the NBIS and SciLifeLab logos as one mark.
 
 The N of the NBIS logo with a DNA strand.
 
-![](assets/favicon.png){width=64 fig-alt="Specky favicon, a green N with a DNA strand"}
+![](_extensions/specky/assets/favicon.png){width=64 fig-alt="Specky favicon, a green N with a DNA strand"}
 
-- It shows in the browser tab of HTML pages and presentations.
+- It shows in the browser tab of every page of a website, presentations included.
+- It is also the small logo of the brand, which Quarto shows in the navbar unless the website sets another logo.
 - A website with its own favicon keeps it.
 
 ## Halftone dots
@@ -410,12 +302,6 @@ Aim for at least 4.5:1 for normal text, the WCAG AA level. Ink reads well on eve
 <figure><div class="sb-sample" style="--swatch: var(--brand-moss); --ink: var(--brand-lime-dark)"><div><span class="text-nowrap">lime-dark</span> on <span class="text-nowrap">moss</span></div></div><figcaption><i class="bi bi-x-lg" aria-hidden="true"></i> <strong>Avoid for small text</strong>, 3.1:1</figcaption></figure>
 </div>
 ```
-
-::: {.callout-important}
-## One choice is below AA
-
-Primary buttons and badges set smoke text on lime, at 2.1:1. This is deliberate and keeps the look light. Where reading matters more than style, use ink on lime (6.4:1) or white on lime-dark (5.4:1).
-:::
 
 ## Using the colors
 
