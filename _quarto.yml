@@ -7,6 +7,9 @@ website:
   site-url: "https://royfrancis.github.io/quarto-brand-specky/"
   description: "A brand extension for Quarto projects"
   navbar:
+    logo:
+      light: nbis-scilifelab
+      dark: nbis-scilifelab-dark
     right:
       - href: index.qmd
         text: Home

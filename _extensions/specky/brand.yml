@@ -11,12 +11,17 @@ meta:
 
 logo:
   images:
+    favicon:
+      path: assets/favicon.png
+      alt: Specky
     nbis-scilifelab:
-      path: logos/nbis-scilifelab.svg
+      path: assets/nbis-scilifelab.svg
       alt: NBIS and SciLifeLab
     nbis-scilifelab-dark:
-      path: logos/nbis-scilifelab-dark.svg
+      path: assets/nbis-scilifelab-dark.svg
       alt: NBIS and SciLifeLab
+  # Quarto takes the website favicon from the small logo
+  small: favicon
   medium:
     light: nbis-scilifelab
     dark: nbis-scilifelab-dark
