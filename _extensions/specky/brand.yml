@@ -175,6 +175,14 @@ defaults:
       callout-color-important: "$danger"
       callout-color-caution: "if(lightness($body-bg) < 50%, $brand-rust-light, $brand-rust)"
       callout-color-warning: "$warning"
+      accordion-button-active-bg: "$navbar-bg"
+      accordion-button-active-color: "$body-color"
+      accordion-icon-active-color: "$body-color"
+      list-group-disabled-color: "$footer-fg"
+      list-group-action-color: "$body-color"
+      mermaid-edge-color: "$navbar-hl"
+      mermaid-node-fg-color: "$body-color"
+      mermaid-label-fg-color: "$body-color"
     rules: |
       /* Dark mode is compiled separately, so it is detected from the background */
       $dark: lightness($body-bg) < 50%;
@@ -317,24 +325,18 @@ defaults:
         "secondary": ($brand-lime-light, $brand-ink),
         "tertiary": ($brand-mist, $brand-ink)
       );
-      @each $name, $color in ("primary": $primary, "secondary": $secondary, "tertiary": $tertiary, "success": $success, "info": $info, "warning": $warning, "danger": $danger) {
+      $colors: ("primary": $primary, "secondary": $secondary, "tertiary": $tertiary, "success": $success, "info": $info, "warning": $warning, "danger": $danger);
+      @each $name, $color in $colors {
         $tone: map-get($fills, $name);
         $fill: if($tone, nth($tone, 1), $color);
         $text: if($tone, nth($tone, 2), color-contrast($color));
         $plain: if($name == "primary", ', main .btn:not([class*="btn-outline-"], .btn-secondary, .btn-tertiary, .btn-success, .btn-info, .btn-warning, .btn-danger, .btn-light, .btn-dark, .btn-link)', "");
         main .btn-#{$name}#{$plain} {
-          --bs-btn-color: #{$text};
-          --bs-btn-bg: #{$fill};
-          --bs-btn-border-color: #{$fill};
-          --bs-btn-hover-color: #{$text};
-          --bs-btn-hover-bg: #{darken($fill, 5%)};
-          --bs-btn-hover-border-color: #{darken($fill, 5%)};
-          --bs-btn-active-color: #{$text};
-          --bs-btn-active-bg: #{darken($fill, 10%)};
-          --bs-btn-active-border-color: #{darken($fill, 10%)};
-          --bs-btn-disabled-color: #{$text};
-          --bs-btn-disabled-bg: #{$fill};
-          --bs-btn-disabled-border-color: #{$fill};
+          @each $state, $shade in ("": 0%, "hover-": 5%, "active-": 10%, "disabled-": 0%) {
+            --bs-btn-#{$state}color: #{$text};
+            --bs-btn-#{$state}bg: #{darken($fill, $shade)};
+            --bs-btn-#{$state}border-color: #{darken($fill, $shade)};
+          }
         }
         .badge#{if($name == "primary", ':not([class*="bg-"])', ".badge-#{$name}")} {
           color: $text;
@@ -347,23 +349,35 @@ defaults:
           border-color: mix($body-bg, $color, 60%);
         }
       }
+      /* Outline buttons that would be too faint */
+      main .btn-outline-dark { @include button-outline-variant($body-color, $body-bg); }
+      main .btn-outline-secondary { --bs-btn-color: #{if($dark, $secondary, $body-color)}; }
       .btn a, .badge a { color: inherit !important; text-decoration: none; }
-
-      /* Callouts show their type in the header tint, with a neutral border and icons in the text color */
-      div.callout.callout.callout { border-color: $border-color; border-radius: $border-radius; }
-      $callout-icons: (
-        "note": '<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" fill="currentColor" viewBox="0 0 512 512"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>',
-        "tip": '<svg xmlns="http://www.w3.org/2000/svg" height="16" width="12" fill="currentColor" viewBox="0 0 384 512"><path d="M272 384c9.6-31.9 29.5-59.1 49.2-86.2l0 0c5.2-7.1 10.4-14.2 15.4-21.4c19.8-28.5 31.4-63 31.4-100.3C368 78.8 289.2 0 192 0S16 78.8 16 176c0 37.3 11.6 71.9 31.4 100.3c5 7.2 10.2 14.3 15.4 21.4l0 0c19.8 27.1 39.7 54.4 49.2 86.2H272zM192 512c44.2 0 80-35.8 80-80V416H112v16c0 44.2 35.8 80 80 80zM112 176c0 8.8-7.2 16-16 16s-16-7.2-16-16c0-61.9 50.1-112 112-112c8.8 0 16 7.2 16 16s-7.2 16-16 16c-44.2 0-80 35.8-80 80z"/></svg>',
-        "warning": '<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" fill="currentColor" viewBox="0 0 512 512"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm0-384c13.3 0 24 10.7 24 24V264c0 13.3-10.7 24-24 24s-24-10.7-24-24V152c0-13.3 10.7-24 24-24zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></svg>',
-        "caution": '<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" fill="currentColor" viewBox="0 0 512 512"><path d="M256 32c14.2 0 27.3 7.5 34.5 19.8l216 368c7.3 12.4 7.3 27.7 .2 40.1S486.3 480 472 480H40c-14.3 0-27.6-7.7-34.7-20.1s-7-27.8 .2-40.1l216-368C228.7 39.5 241.8 32 256 32zm0 128c-13.3 0-24 10.7-24 24V296c0 13.3 10.7 24 24 24s24-10.7 24-24V184c0-13.3-10.7-24-24-24zm32 224a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg>',
-        "important": '<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" fill="currentColor" viewBox="0 0 512 512"><path fill-rule="evenodd" d="M64 0h384a64 64 0 0 1 64 64v384a64 64 0 0 1-64 64H64a64 64 0 0 1-64-64V64A64 64 0 0 1 64 0zM256 112a32 32 0 0 1 32 32v128a32 32 0 0 1-64 0V144a32 32 0 0 1 32-32zM256 336a40 40 0 1 1 0 80a40 40 0 1 1 0-80z"/></svg>'
-      );
-      @each $name, $icon in $callout-icons {
-        div.callout-#{$name}.callout .callout-icon::before {
-          background-image: url('data:image/svg+xml,#{str-replace($icon, "currentColor", colorToRGB($body-color))}');
+      @each $name, $color in map-merge($colors, ("light": $gray-500, "dark": $body-color)) {
+        .list-group-item-#{$name}:not(.active) {
+          --bs-list-group-color: #{$body-color};
+          --bs-list-group-bg: #{mix($body-bg, $color, 85%)};
+          --bs-list-group-border-color: #{$border-color};
+          --bs-list-group-action-hover-bg: #{mix($body-bg, $color, 75%)};
         }
       }
-      /* Same icon spacing as the other types, the selector matches the exception made by Quarto */
+
+      /* Callouts with a neutral border and icons in the text color */
+      div.callout.callout.callout { border-color: $border-color; border-radius: $border-radius; }
+      $callout-icons: (
+        "note": (16, '<path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/>'),
+        "tip": (12, '<path d="M272 384c9.6-31.9 29.5-59.1 49.2-86.2l0 0c5.2-7.1 10.4-14.2 15.4-21.4c19.8-28.5 31.4-63 31.4-100.3C368 78.8 289.2 0 192 0S16 78.8 16 176c0 37.3 11.6 71.9 31.4 100.3c5 7.2 10.2 14.3 15.4 21.4l0 0c19.8 27.1 39.7 54.4 49.2 86.2H272zM192 512c44.2 0 80-35.8 80-80V416H112v16c0 44.2 35.8 80 80 80zM112 176c0 8.8-7.2 16-16 16s-16-7.2-16-16c0-61.9 50.1-112 112-112c8.8 0 16 7.2 16 16s-7.2 16-16 16c-44.2 0-80 35.8-80 80z"/>'),
+        "warning": (16, '<path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm0-384c13.3 0 24 10.7 24 24V264c0 13.3-10.7 24-24 24s-24-10.7-24-24V152c0-13.3 10.7-24 24-24zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/>'),
+        "caution": (16, '<path d="M256 32c14.2 0 27.3 7.5 34.5 19.8l216 368c7.3 12.4 7.3 27.7 .2 40.1S486.3 480 472 480H40c-14.3 0-27.6-7.7-34.7-20.1s-7-27.8 .2-40.1l216-368C228.7 39.5 241.8 32 256 32zm0 128c-13.3 0-24 10.7-24 24V296c0 13.3 10.7 24 24 24s24-10.7 24-24V184c0-13.3-10.7-24-24-24zm32 224a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/>'),
+        "important": (16, '<path fill-rule="evenodd" d="M64 0h384a64 64 0 0 1 64 64v384a64 64 0 0 1-64 64H64a64 64 0 0 1-64-64V64A64 64 0 0 1 64 0zM256 112a32 32 0 0 1 32 32v128a32 32 0 0 1-64 0V144a32 32 0 0 1 32-32zM256 336a40 40 0 1 1 0 80a40 40 0 1 1 0-80z"/>')
+      );
+      @each $name, $icon in $callout-icons {
+        $width: nth($icon, 1);
+        div.callout-#{$name}.callout .callout-icon::before {
+          background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" height="16" width="#{$width}" fill="#{colorToRGB($body-color)}" viewBox="0 0 #{$width * 32} 512">#{nth($icon, 2)}</svg>');
+        }
+      }
+      /* Undoes the icon spacing exception made by Quarto */
       .callout.callout-style-default.callout-caution:not(.no-icon) div.callout-icon-container { padding: 0.1em 0.35em 0 0; }
 
       /* Code blocks without a language look like the others */
@@ -371,6 +385,36 @@ defaults:
         padding: 0.4em;
         background-color: if($dark, $brand-pine, $brand-smoke);
         border-radius: $border-radius;
+      }
+
+      /* Quarto ignores code-overflow in a brand */
+      main pre > code, main pre > code.sourceCode { white-space: pre-wrap; overflow-wrap: anywhere; }
+      pre.numberSource code > span {
+        margin-right: -4em;
+        padding-left: 4em;
+        text-indent: -4em;
+        > a:first-child::before { text-indent: 0; }
+      }
+
+      /* Filename bar in one piece with the code below it */
+      main .code-with-filename .code-with-filename-file[class] {
+        background-color: if($dark, $brand-canopy, $brand-mist);
+        border: 0;
+        pre { padding: 0.15em 0; background-color: transparent; }
+      }
+
+      @if $dark { .progress { --bs-progress-bg: #{$brand-fern}; } }
+      .card { --bs-card-cap-bg: #{if($dark, $brand-fern, $brand-mist-light)}; }
+
+      /* Mermaid sets its own gray behind arrow labels */
+      .labelBkg, .edgeLabel p { background-color: $body-bg !important; }
+
+      /* Graphviz diagrams in the text color without a background, except for shapes with their own fill */
+      svg > .graph {
+        > polygon[fill="white"] { fill: none; }
+        [stroke="black"] { stroke: $body-color; }
+        .edge [fill="black"], text:not([fill]) { fill: $body-color; }
+        :is(.node, .cluster):has(> [fill]:not([fill="none"], text)) text:not([fill]) { fill: $brand-ink; }
       }
 
       /* Inline backgrounds are picked against light mode text */
