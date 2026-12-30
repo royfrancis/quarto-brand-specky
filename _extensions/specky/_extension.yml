@@ -10,3 +10,17 @@ contributes:
     - shortcodes.lua
   revealjs-plugins:
     - slides
+  formats:
+    # Pages with shared defaults, as specky-html
+    html:
+      title-block-banner: true
+      toc: true
+      toc-depth: 4
+      number-sections: true
+      smooth-scroll: true
+      code-copy: true
+      code-overflow: wrap
+      df-print: kable
+      fig-align: left
+      date-format: "DD-MMM-YYYY"
+      lightbox: auto

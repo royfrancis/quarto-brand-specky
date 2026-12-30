@@ -14,6 +14,7 @@ A Quarto extension to add shared colors, fonts and light and dark mode to Quarto
 - Favicon for websites
 - Light and dark mode
 - Styles for HTML documents, websites and RevealJS presentations
+- HTML format with shared defaults for reports and websites
 - Observable JS widgets in the style of the brand
 - Shortcodes for the current year, date and time
 
@@ -48,6 +49,14 @@ Presentation covers show an illustration beside the title. To leave it out, add 
 title-slide-attributes:
   data-hero: "false"
 ```
+
+Pages can use a format with shared defaults:
+
+```yaml
+format: specky-html
+```
+
+It turns on the table of contents, section numbers, smooth scrolling, code copy buttons, wrapped code lines and lightbox for images. It also sets left-aligned figures, tables in the kable style and dates such as 05-Jan-2026. A document or project can change any of them. Pages with `format: html` are not affected.
 
 The favicon of the brand is added to websites. Quarto also shows it in the navbar, as the small logo of the brand. To show the wide logo there instead, add this to `_quarto.yml`:
 
