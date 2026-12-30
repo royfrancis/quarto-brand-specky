@@ -61,10 +61,10 @@ Greens carry the brand. The number in each dot is the contrast ratio of its own 
 ```{=html}
 <div class="sb-swell">
 <div><i style="--swatch: var(--brand-mist-light); --ink: var(--brand-ink); --size: 5.5rem">13.9</i><span class="sb-name">mist-light</span><span class="sb-hex">{{< brand color mist-light >}}</span><p>Blockquotes in light mode</p></div>
-<div><i style="--swatch: var(--brand-mist); --ink: var(--brand-ink); --size: 7rem">12.9</i><span class="sb-name">mist</span><span class="sb-hex">{{< brand color mist >}}</span><p>Banner and navbar in light mode, tertiary buttons</p></div>
-<div><i style="--swatch: var(--brand-lime-light); --ink: var(--brand-ink); --size: 8.5rem">9.4</i><span class="sb-name">lime-light</span><span class="sb-hex">{{< brand color lime-light >}}</span><p>Secondary buttons, links in dark mode</p></div>
-<div><i style="--swatch: var(--brand-lime); --ink: var(--brand-ink); --size: 10.5rem">6.4</i><span class="sb-name">lime</span><span class="sb-hex">{{< brand color lime >}}</span><p>Accent, primary buttons</p></div>
-<div><i style="--swatch: var(--brand-lime-dark); --ink: var(--brand-white); --size: 7rem">5.4</i><span class="sb-name">lime-dark</span><span class="sb-hex">{{< brand color lime-dark >}}</span><p>Links and active navbar item in light mode</p></div>
+<div><i style="--swatch: var(--brand-mist); --ink: var(--brand-ink); --size: 7rem">12.9</i><span class="sb-name">mist</span><span class="sb-hex">{{< brand color mist >}}</span><p>Banner, navbar and tertiary buttons in light mode</p></div>
+<div><i style="--swatch: var(--brand-lime-light); --ink: var(--brand-ink); --size: 8.5rem">9.4</i><span class="sb-name">lime-light</span><span class="sb-hex">{{< brand color lime-light >}}</span><p>Secondary buttons in light mode, links in dark mode</p></div>
+<div><i style="--swatch: var(--brand-lime); --ink: var(--brand-ink); --size: 10.5rem">6.4</i><span class="sb-name">lime</span><span class="sb-hex">{{< brand color lime >}}</span><p>Accent, primary buttons in light mode</p></div>
+<div><i style="--swatch: var(--brand-lime-dark); --ink: var(--brand-white); --size: 7rem">5.4</i><span class="sb-name">lime-dark</span><span class="sb-hex">{{< brand color lime-dark >}}</span><p>Links and active navbar item in light mode, primary buttons in dark mode</p></div>
 </div>
 ```
 
@@ -95,8 +95,8 @@ Dark mode keeps a trace of green in every surface.
 
 ```{=html}
 <div class="sb-strip">
-<div style="--swatch: var(--brand-canopy); --ink: var(--brand-mist)"><span class="sb-name">canopy</span><span class="sb-hex">{{< brand color canopy >}}</span><p>Banner and navbar</p></div>
-<div style="--swatch: var(--brand-fern); --ink: var(--brand-lichen)"><span class="sb-name">fern</span><span class="sb-hex">{{< brand color fern >}}</span><p>Inline code, blockquotes</p></div>
+<div style="--swatch: var(--brand-canopy); --ink: var(--brand-mist)"><span class="sb-name">canopy</span><span class="sb-hex">{{< brand color canopy >}}</span><p>Banner, navbar, secondary buttons</p></div>
+<div style="--swatch: var(--brand-fern); --ink: var(--brand-lichen)"><span class="sb-name">fern</span><span class="sb-hex">{{< brand color fern >}}</span><p>Inline code, blockquotes, tertiary buttons</p></div>
 <div style="--swatch: var(--brand-moss); --ink: var(--brand-lichen)"><span class="sb-name">moss</span><span class="sb-hex">{{< brand color moss >}}</span><p>Page</p></div>
 <div style="--swatch: var(--brand-pine); --ink: var(--brand-lichen)"><span class="sb-name">pine</span><span class="sb-hex">{{< brand color pine >}}</span><p>Code blocks</p></div>
 <div style="--swatch: var(--brand-stone); --ink: var(--brand-pine)"><span class="sb-name">stone</span><span class="sb-hex">{{< brand color stone >}}</span><p>Footer text</p></div>
@@ -256,7 +256,7 @@ The dots are the visual signature. They are largest at the right edge and shrink
 
 ## Components
 
-Buttons and badges keep their greens in both modes. One without a color class looks like the primary one.
+Buttons and badges take darker greens in dark mode. One without a color class looks like the primary one.
 
 [Primary]{.btn .btn-primary} [Secondary]{.btn .btn-secondary} [Tertiary]{.btn .btn-tertiary} [Small]{.btn .btn-sm} [Extra small]{.btn .btn-xs}
 
