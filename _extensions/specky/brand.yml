@@ -444,7 +444,7 @@ defaults:
         :is([type="checkbox"], [type="radio"]) { @extend .form-check-input; }
         select { @extend .form-select; }
         /* The gradient covers the gray that browsers add to a selected option */
-        [multiple] option:checked { color: color-contrast($primary); background: linear-gradient($primary, $primary); }
+        [multiple] option:checked { -webkit-text-fill-color: color-contrast($primary); background: linear-gradient($primary, $primary); }
         textarea { @extend .form-control; }
         button:not([class]), form[class] button { @extend .btn; }
         table { @extend .table; }

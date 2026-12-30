@@ -157,6 +157,7 @@
       &:disabled { opacity: 0.5; }
     }
     [type="radio"] { border-radius: 50%; }
+    [type="radio"]:indeterminate { background: var(--field); border-color: var(--field-hint); }
     [type="radio"]:checked { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 8 8"><circle r="2"/></svg>'); }
     [type="range"] {
       height: 1em;
@@ -170,7 +171,7 @@
     }
     :is([type="checkbox"], [type="radio"], [type="range"]):focus-visible { outline: 0.2em solid color-mix(in srgb, var(--brand-lime) 40%, transparent); }
     /* The gradient covers the gray that browsers add to a selected option */
-    [multiple] option:checked { color: var(--brand-ink); background: linear-gradient(var(--brand-lime), var(--brand-lime)); }
+    [multiple] option:checked { -webkit-text-fill-color: var(--brand-ink); background: linear-gradient(var(--brand-lime), var(--brand-lime)); }
     /* Zoom keeps the row height that Observable uses to fit the number of rows */
     form[class*="table"] {
       font-size: 14px;
