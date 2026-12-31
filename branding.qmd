@@ -256,7 +256,7 @@ The dots are the visual signature. They are largest at the right edge and shrink
 
 ## Components
 
-Buttons and badges take darker greens in dark mode. One without a color class looks like the primary one.
+Buttons and badges take darker greens in dark mode. One without a color class looks like the primary one. Primary buttons and badges have light text (smoke) in both modes.
 
 [Primary]{.btn .btn-primary} [Secondary]{.btn .btn-secondary} [Tertiary]{.btn .btn-tertiary} [Small]{.btn .btn-sm} [Extra small]{.btn .btn-xs}
 
@@ -302,6 +302,8 @@ Aim for at least 4.5:1 for normal text, the WCAG AA level. Ink reads well on eve
 <figure><div class="sb-sample" style="--swatch: var(--brand-moss); --ink: var(--brand-lime-dark)"><div><span class="text-nowrap">lime-dark</span> on <span class="text-nowrap">moss</span></div></div><figcaption><i class="bi bi-x-lg" aria-hidden="true"></i> <strong>Avoid for small text</strong>, 3.1:1</figcaption></figure>
 </div>
 ```
+
+Primary buttons and badges are an exception by choice, to keep the look light: in light mode they have smoke text on lime, at 2.1:1. In dark mode the text is smoke on lime-dark, at 5.0:1. Where the label has to be easy to read, choose a secondary or tertiary button.
 
 ## Using the colors
 

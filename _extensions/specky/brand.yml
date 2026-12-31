@@ -330,7 +330,7 @@ defaults:
       main .btn { --bs-btn-border-radius: 0.4em; } /* scales with button size */
       main p > .btn { margin-block: 0.2rem; }
       $fills: (
-        "primary": ($brand-lime, $brand-ink),
+        "primary": ($brand-lime, $brand-smoke),
         "secondary": ($brand-lime-light, $brand-ink),
         "tertiary": ($brand-mist, $brand-ink)
       );

@@ -114,7 +114,7 @@ html.reveal-print .pdf-page:has(> #title-slide) .slide-number { display: none !i
   /* Buttons, badges, blockquotes and callout titles are darker in dark decks and on slides with a dark background */
   &, .has-light-background {
     --primary: var(--brand-lime);
-    --primary-text: var(--brand-ink);
+    --primary-text: var(--brand-smoke);
     --secondary: var(--brand-lime-light);
     --secondary-text: var(--brand-ink);
     --tertiary: var(--brand-mist);
