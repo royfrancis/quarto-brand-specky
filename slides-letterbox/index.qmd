@@ -6,11 +6,12 @@ author: "Roy Francis"
 format:
   specky-revealjs:
     logo-left:
-      path: assets/nbis.webp
+      path: assets/nbis.svg
       alt: NBIS
       url: https://nbis.se
     logo-right:
-      path: assets/scilifelab.webp
+      path: assets/scilifelab.svg
+      path-dark: assets/scilifelab-dark.svg
       alt: SciLifeLab
       url: https://www.scilifelab.se
 ---
@@ -71,12 +72,12 @@ Add a logo to the left and right corner at the top of the slides. Each logo can 
 format:
   specky-revealjs:
     logo-left:
-      path: assets/nbis.webp
+      path: assets/nbis.svg
       alt: NBIS
       url: https://nbis.se
     logo-right:
-      path: assets/scilifelab.webp
-      path-dark: assets/scilifelab-dark.webp
+      path: assets/scilifelab.svg
+      path-dark: assets/scilifelab-dark.svg
       alt: SciLifeLab
       url: https://www.scilifelab.se
 ```
