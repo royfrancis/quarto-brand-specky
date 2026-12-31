@@ -56,15 +56,15 @@ Specky is a brand for Quarto documents, websites and presentations. It carries o
 
 ## Greens
 
-Greens carry the brand. The number in each dot is the contrast ratio of its own text.
+Greens carry the brand. The number in each dot is the contrast ratio of its own text, in the color the brand sets on that green.
 
 ```{=html}
 <div class="sb-swell">
 <div><i style="--swatch: var(--brand-mist-light); --ink: var(--brand-ink); --size: 5.5rem">13.9</i><span class="sb-name">mist-light</span><span class="sb-hex">{{< brand color mist-light >}}</span><p>Blockquotes in light mode</p></div>
 <div><i style="--swatch: var(--brand-mist); --ink: var(--brand-ink); --size: 7rem">12.9</i><span class="sb-name">mist</span><span class="sb-hex">{{< brand color mist >}}</span><p>Banner, navbar and tertiary buttons in light mode</p></div>
 <div><i style="--swatch: var(--brand-lime-light); --ink: var(--brand-ink); --size: 8.5rem">9.4</i><span class="sb-name">lime-light</span><span class="sb-hex">{{< brand color lime-light >}}</span><p>Secondary buttons in light mode, links in dark mode</p></div>
-<div><i style="--swatch: var(--brand-lime); --ink: var(--brand-ink); --size: 10.5rem">6.4</i><span class="sb-name">lime</span><span class="sb-hex">{{< brand color lime >}}</span><p>Accent, primary buttons in light mode</p></div>
-<div><i style="--swatch: var(--brand-lime-dark); --ink: var(--brand-white); --size: 7rem">5.4</i><span class="sb-name">lime-dark</span><span class="sb-hex">{{< brand color lime-dark >}}</span><p>Links and active navbar item in light mode, primary buttons in dark mode</p></div>
+<div><i style="--swatch: var(--brand-lime); --ink: var(--brand-smoke); --size: 10.5rem">2.1</i><span class="sb-name">lime</span><span class="sb-hex">{{< brand color lime >}}</span><p>Accent, primary buttons in light mode</p></div>
+<div><i style="--swatch: var(--brand-lime-dark); --ink: var(--brand-smoke); --size: 7rem">5.0</i><span class="sb-name">lime-dark</span><span class="sb-hex">{{< brand color lime-dark >}}</span><p>Links and active navbar item in light mode, primary buttons in dark mode</p></div>
 </div>
 ```
 
@@ -219,7 +219,7 @@ The brand carries the NBIS and SciLifeLab logos as one mark.
 - On websites it sits in the navbar when the website sets it there, or in the sidebar when there is no navbar. It follows the light or dark mode.
 - On slides the two logos sit apart, NBIS at the top left and SciLifeLab at the top right. SciLifeLab switches to white lettering on dark slides.
 - In Typst PDFs it sits at the top left of the page.
-- Keep the logos unaltered: do not recolor, stretch or rotate them.
+- The logos keep their own colors, proportions and orientation.
 
 ## Favicon
 
@@ -290,20 +290,26 @@ The [Report](report/index.qmd) and [Presentation](slides/index.qmd) show more co
 
 ## Contrast
 
-Aim for at least 4.5:1 for normal text, the WCAG AA level. Ink reads well on every green except lime-dark, which takes white text.
+These are the main text and background colors the brand uses, with their contrast ratios. Normal text needs 4.5:1 to reach the WCAG AA level.
 
 ```{=html}
 <div class="sb-two sb-contrast">
-<figure><div class="sb-sample" style="--swatch: var(--brand-lime); --ink: var(--brand-ink)"><div><span class="text-nowrap">ink</span> on <span class="text-nowrap">lime</span></div></div><figcaption><i class="bi bi-check-lg" aria-hidden="true"></i> <strong>Do</strong>, 6.4:1</figcaption></figure>
-<figure><div class="sb-sample" style="--swatch: var(--brand-lime); --ink: var(--brand-smoke)"><div><span class="text-nowrap">smoke</span> on <span class="text-nowrap">lime</span></div></div><figcaption><i class="bi bi-x-lg" aria-hidden="true"></i> <strong>Avoid for small text</strong>, 2.1:1</figcaption></figure>
-<figure><div class="sb-sample" style="--swatch: var(--brand-white); --ink: var(--brand-lime-dark)"><div><span class="text-nowrap">lime-dark</span> on <span class="text-nowrap">white</span></div></div><figcaption><i class="bi bi-check-lg" aria-hidden="true"></i> <strong>Do</strong>, 5.4:1</figcaption></figure>
-<figure><div class="sb-sample" style="--swatch: var(--brand-white); --ink: var(--brand-lime)"><div><span class="text-nowrap">lime</span> on <span class="text-nowrap">white</span></div></div><figcaption><i class="bi bi-x-lg" aria-hidden="true"></i> <strong>Avoid for small text</strong>, 2.3:1</figcaption></figure>
-<figure><div class="sb-sample" style="--swatch: var(--brand-moss); --ink: var(--brand-lime-light)"><div><span class="text-nowrap">lime-light</span> on <span class="text-nowrap">moss</span></div></div><figcaption><i class="bi bi-check-lg" aria-hidden="true"></i> <strong>Do</strong>, 10.4:1</figcaption></figure>
-<figure><div class="sb-sample" style="--swatch: var(--brand-moss); --ink: var(--brand-lime-dark)"><div><span class="text-nowrap">lime-dark</span> on <span class="text-nowrap">moss</span></div></div><figcaption><i class="bi bi-x-lg" aria-hidden="true"></i> <strong>Avoid for small text</strong>, 3.1:1</figcaption></figure>
+<figure><div class="sb-sample" style="--swatch: var(--brand-white); --ink: var(--brand-ink)"><div><span class="text-nowrap">ink</span> on <span class="text-nowrap">white</span></div></div><figcaption><strong>Text</strong>, light mode, 15.0:1</figcaption></figure>
+<figure><div class="sb-sample" style="--swatch: var(--brand-moss); --ink: var(--brand-lichen)"><div><span class="text-nowrap">lichen</span> on <span class="text-nowrap">moss</span></div></div><figcaption><strong>Text</strong>, dark mode, 12.9:1</figcaption></figure>
+<figure><div class="sb-sample" style="--swatch: var(--brand-white); --ink: var(--brand-lime-dark)"><div><span class="text-nowrap">lime-dark</span> on <span class="text-nowrap">white</span></div></div><figcaption><strong>Links</strong>, light mode, 5.4:1</figcaption></figure>
+<figure><div class="sb-sample" style="--swatch: var(--brand-moss); --ink: var(--brand-lime-light)"><div><span class="text-nowrap">lime-light</span> on <span class="text-nowrap">moss</span></div></div><figcaption><strong>Links</strong>, dark mode, 10.4:1</figcaption></figure>
+<figure><div class="sb-sample" style="--swatch: var(--brand-lime); --ink: var(--brand-smoke)"><div><span class="text-nowrap">smoke</span> on <span class="text-nowrap">lime</span></div></div><figcaption><strong>Primary buttons and badges</strong>, light mode, 2.1:1</figcaption></figure>
+<figure><div class="sb-sample" style="--swatch: var(--brand-lime-dark); --ink: var(--brand-smoke)"><div><span class="text-nowrap">smoke</span> on <span class="text-nowrap">lime-dark</span></div></div><figcaption><strong>Primary buttons and badges</strong>, dark mode, 5.0:1</figcaption></figure>
+<figure><div class="sb-sample" style="--swatch: var(--brand-lime-light); --ink: var(--brand-ink)"><div><span class="text-nowrap">ink</span> on <span class="text-nowrap">lime-light</span></div></div><figcaption><strong>Secondary buttons and badges</strong>, light mode, 9.4:1</figcaption></figure>
+<figure><div class="sb-sample" style="--swatch: var(--brand-canopy); --ink: var(--brand-lime-light)"><div><span class="text-nowrap">lime-light</span> on <span class="text-nowrap">canopy</span></div></div><figcaption><strong>Secondary buttons and badges</strong>, dark mode, 7.6:1</figcaption></figure>
+<figure><div class="sb-sample" style="--swatch: var(--brand-mist); --ink: var(--brand-ink)"><div><span class="text-nowrap">ink</span> on <span class="text-nowrap">mist</span></div></div><figcaption><strong>Tertiary buttons and badges</strong>, light mode, 12.9:1</figcaption></figure>
+<figure><div class="sb-sample" style="--swatch: var(--brand-fern); --ink: var(--brand-mist)"><div><span class="text-nowrap">mist</span> on <span class="text-nowrap">fern</span></div></div><figcaption><strong>Tertiary buttons and badges</strong>, dark mode, 12.1:1</figcaption></figure>
+<figure><div class="sb-sample" style="--swatch: var(--brand-smoke); --ink: var(--brand-steel)"><div><span class="text-nowrap">steel</span> on <span class="text-nowrap">smoke</span></div></div><figcaption><strong>Code blocks</strong>, light mode, 5.3:1</figcaption></figure>
+<figure><div class="sb-sample" style="--swatch: var(--brand-pine); --ink: var(--brand-steel-light)"><div><span class="text-nowrap">steel-light</span> on <span class="text-nowrap">pine</span></div></div><figcaption><strong>Code blocks</strong>, dark mode, 8.1:1</figcaption></figure>
 </div>
 ```
 
-Primary buttons and badges are an exception by choice, to keep the look light: in light mode they have smoke text on lime, at 2.1:1. In dark mode the text is smoke on lime-dark, at 5.0:1. Where the label has to be easy to read, choose a secondary or tertiary button.
+All of them reach that level except primary buttons and badges in light mode, which have smoke text on lime by choice, to keep the look light. Where the label has to be easy to read, choose a secondary or tertiary one.
 
 ## Using the colors
 
